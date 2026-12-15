@@ -14,7 +14,7 @@ Tek sayfalık, statik tanıtım web sitesi. Derleme gerektirmez: `index.html` do
 - `kirmizi-portre.jpg` — kurucu öğretisi görseli
 - `somatik-dans.jpg` — Somatik Boşaltım Dansı bölümü görseli
 - `barok.jpg`, `psiko-dans.jpg`, `hayat-haritasi.jpg` — bölüm görselleri
-- `media/` — nefes egzersizi videosu ve Mantralarım ses kayıtları
+- `media/` — nefes egzersizi videosu, Mantralarım ses kayıtları ve fon müziği (`arka-plan-muzigi.mp3`)
 - `zihin-kodlama.html` — Zihin Kodlama başvuru formu
 - `rezervasyon.html` — seans rezervasyon talebi formu (doğum tarihi/saati/yeri alanlarıyla)
 - `form-config.js` — iki formun ortak gönderim ayarı: `key` alanına web3forms.com erişim anahtarı yazılınca başvurular e-postaya gelir
