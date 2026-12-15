@@ -4,6 +4,11 @@
 (function(){
   var FRAME='bso-frame';
   if(window.name===FRAME){window.__BSO_IN_SHELL=true;document.documentElement.classList.add('in-shell');try{document.write('<style>.bgm{display:none!important}</style>')}catch(e){}return}
+  /* Kabuk yalnızca site doğrudan açıldığında kurulur; başka bir sayfanın içinde (ör. önizleme ekranı) gösterilirken
+     ya da daha önce çerçeve açılamadıysa sayfa kendi başına çalışır. */
+  var embedded=true;try{embedded=window.top!==window}catch(e){}
+  var noShell=false;try{noShell=sessionStorage.getItem('bso-noshell')==='1'}catch(e){}
+  if(embedded||noShell)return;
   var WA=(window.BSO_WA||'905303683949');
   try{window.stop()}catch(e){}
   var url=location.href;
@@ -39,6 +44,9 @@
   var $=function(s){return document.getElementById(s)};
   var F=$('bsoF'),A=$('bgmA'),W=$('bgm'),B=$('bgmBtn'),IC=$('bgmIc'),ST=$('bgmSt'),V=$('bgmVol');
   F.src=url;
+  /* güvenlik: çerçeve 8 saniyede açılmazsa kabuksuz yeniden yükle */
+  var okLoaded=false;
+  setTimeout(function(){if(okLoaded)return;try{sessionStorage.setItem('bso-noshell','1')}catch(e){}location.replace(url)},8000);
 
   /* --- adres ve başlık eşitleme --- */
   var sync=function(){try{var w=F.contentWindow;document.title=w.document.title;if(w.location.href!==location.href)history.replaceState(null,'',w.location.href)}catch(e){}};
@@ -61,6 +69,7 @@
   /* --- çerçeve her sayfa yüklediğinde --- */
   var mo=null;
   F.addEventListener('load',function(){
+    try{if(F.contentDocument&&F.contentDocument.body&&F.contentDocument.body.children.length)okLoaded=true}catch(e){}
     sync();
     try{
       var w=F.contentWindow,d=w.document;
