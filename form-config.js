@@ -5,4 +5,4 @@ window.BSO_FORM = { endpoint: 'https://api.web3forms.com/submit', key: '' };
 
 /* WhatsApp numarası: ülke koduyla, boşluksuz (ör. 905321234567).
    Dans sınıfları ve enstrüman eğitimleri kayıt butonları bu numaraya yönlenir. */
-window.BSO_WA = '';
+window.BSO_WA = '905303683949';

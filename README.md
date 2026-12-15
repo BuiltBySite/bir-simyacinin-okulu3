@@ -24,6 +24,7 @@ Tek sayfalık, statik tanıtım web sitesi. Derleme gerektirmez: `index.html` do
 - `enstruman/` — enstrüman eğitimleri fotoğrafları
 - `yorumlar.html` — müşteri yorumları sayfası. Yeni yorum eklemek için görseli `yorumlar/` klasörüne koyup sayfadaki `const Y=[...]` listesine bir satır ekleyin: `["dosya.jpg","Konu","kısa alıntı"]`
 - `rezervasyon.html` — seans rezervasyon talebi formu (doğum tarihi/saati/yeri alanlarıyla)
+- `site-shell.js` — kalıcı kabuk: sayfalar bir çerçevede açılır, fon müziği ve sağ alttaki WhatsApp butonu kabukta kalır; böylece sayfa geçişlerinde müzik susmaz
 - `form-config.js` — ortak ayarlar: `key` alanına web3forms.com erişim anahtarı (formlar e-postaya gelir), `BSO_WA` alanına WhatsApp numarası (dans ve enstrüman kayıt butonları)
 
 ## Bölümler
@@ -31,5 +32,4 @@ Kurucu · Geçmişin Sarayı · En Büyük Farkım · Zihni Nasıl Tasarlıyoruz
 
 ## Yapılacaklar
 - `form-config.js` içine web3forms erişim anahtarını yaz.
-- `form-config.js` içindeki `BSO_WA` alanına WhatsApp numarasını yaz (ör. 905321234567).
 - İletişim bölümüne telefon, e-posta ve Instagram bilgilerini ekle.

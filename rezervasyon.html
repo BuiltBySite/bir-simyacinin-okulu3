@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<script src="site-shell.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seans Rezervasyonu · Bir Simyacının Okulu</title>
 <meta name="claude:search" content="Bir Simyacının Okulu seans rezervasyon sayfası. Ziyaretçi seans türünü ve biçimini seçer, tercih ettiği tarih ve saati işaretler, iletişim bilgilerini ve doğum tarihini yazarak rezervasyon talebi gönderir. Koyu bordo ve altın tonlarında, adım adım ilerleyen bir randevu formudur.">
@@ -210,7 +211,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();if(!valid(s))return;if(
   'Ad Soyad':ad,'Telefon':$('#tel').value.trim(),'E-posta':$('#mail').value.trim(),
   'Doğum tarihi':trd($('#dt').value),'Doğum saati':$('#ds').value||'Belirtilmedi','Doğum yeri':$('#dy').value.trim()||'Belirtilmedi',
   'Not':$('#not').value.trim()||'—','İletişim onayı':'Onaylandı'};
- if(!CFG.key){msg.textContent='Rezervasyon formu henüz bir e-posta adresine bağlanmadığı için talebin gönderilemedi. Lütfen bizimle doğrudan iletişime geç.';msg.classList.add('on');return}
+ if(!CFG.key){msg.innerHTML='Form henüz e-postaya bağlanmadığı için gönderilemedi. Bize WhatsApp’tan yazabilirsin: <a href="https://wa.me/905303683949" target="_blank" rel="noopener" style="color:#f3dfae">0 530 368 39 49</a>';msg.classList.add('on');return}
  nx.disabled=true;nxt.textContent='Gönderiliyor…';
  try{const r=await fetch(CFG.endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:CFG.key,...data})});const j=await r.json().catch(()=>({}));
   if(!r.ok||j.success===false)throw 0;

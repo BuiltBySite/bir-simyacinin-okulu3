@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<script src="site-shell.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zihin Kodlama · Bir Simyacının Okulu</title>
 <meta name="claude:search" content="Bir Simyacının Okulu'nun Zihin Kodlama başvuru formu. Ziyaretçi adını, telefonunu ve e-postasını yazar, değişim istediği alanları seçer, durumu ne kadar süredir yaşadığını ve harekete geçmeye hazır olup olmadığını işaretler. Koyu bordo ve altın tonlarında, adım adım ilerleyen lüks bir başvuru formudur.">
@@ -186,7 +187,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();if(!valid(s))return;if(
   'Ne kadar zamandır':checked('sure')[0]||'Belirtilmedi',
   'Harekete geçmeye hazır mı':checked('hazirlik')[0]||'Belirtilmedi',
   'İletişim onayı':'Onaylandı'};
- if(!CFG.key){msg.textContent='Form henüz bir e-posta adresine bağlanmadığı için yanıtın gönderilemedi. Lütfen bizimle doğrudan iletişime geç.';msg.classList.add('on');return}
+ if(!CFG.key){msg.innerHTML='Form henüz e-postaya bağlanmadığı için gönderilemedi. Bize WhatsApp’tan yazabilirsin: <a href="https://wa.me/905303683949" target="_blank" rel="noopener" style="color:#f3dfae">0 530 368 39 49</a>';msg.classList.add('on');return}
  nx.disabled=true;nxt.textContent='Gönderiliyor…';
  try{const r=await fetch(CFG.endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:CFG.key,...data})});const j=await r.json().catch(()=>({}));
   if(!r.ok||j.success===false)throw 0;
