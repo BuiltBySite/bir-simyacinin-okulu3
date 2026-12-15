@@ -312,6 +312,20 @@ body.go .hc h1 .ch{transform:none;opacity:1}
 .bk-row+.plank{margin-top:-36px;position:relative;z-index:-1}
 .names{margin-top:40px;display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:center;font-size:14px;color:var(--mute)}.names b{color:var(--gold2);font-weight:500}
 .bknav{display:none}
+.imza{margin-top:clamp(90px,10vw,140px)}
+.imza h3{font-size:clamp(34px,3.8vw,54px)}.imza h3 i{color:var(--gold2)}
+.gal{columns:3 260px;column-gap:14px;margin-top:40px}
+.gal button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;border-radius:6px;overflow:hidden;cursor:zoom-in;background:#1a100f;break-inside:avoid;position:relative;box-shadow:inset 0 0 0 1px var(--line)}
+.gal img{display:block;width:100%;height:auto;transition:transform 1.2s var(--ease),filter .6s;filter:saturate(.9)}
+.gal button:hover img{transform:scale(1.05);filter:saturate(1.05)}
+.gal button::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,7,6,.45),transparent 40%);opacity:0;transition:opacity .5s}.gal button:hover::after{opacity:1}
+#lb{position:fixed;inset:0;z-index:120;background:rgba(6,4,3,.94);display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;gap:8px;padding:60px 12px 30px;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+#lb.on{opacity:1;visibility:visible}
+#lb img{max-width:100%;max-height:calc(100svh - 120px);margin:auto;display:block;border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.8)}
+#lb button{width:52px;height:52px;border-radius:50%;border:0;background:rgba(241,233,220,.1);color:var(--ink);font-size:22px;cursor:pointer;justify-self:center}#lb button:hover{background:rgba(241,233,220,.2)}
+#lb .x{position:absolute;top:14px;right:14px}
+#lb .ct{position:absolute;top:26px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute);pointer-events:none}
+@media(max-width:600px){.gal{columns:2;column-gap:10px}.gal button{margin-bottom:10px}#lb{grid-template-columns:44px minmax(0,1fr) 44px;padding-inline:4px}#lb button{width:44px;height:44px}}
 @media(max-width:900px){
  .bk-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:22px;padding:10px max(5vw,20px) 20px;margin:0 calc(-1*max(5vw,20px));scrollbar-width:none}.bk-row::-webkit-scrollbar{display:none}
  .bk{flex:0 0 62%;scroll-snap-align:center}.bk img{max-width:210px}
@@ -326,6 +340,10 @@ body.go .hc h1 .ch{transform:none;opacity:1}
     <div class="bknav"><button id="bkp" aria-label="Önceki kitap">←</button><button id="bkn" aria-label="Sonraki kitap">→</button></div>
   </div>
   <p class="names" data-r><span>Çocuk kitaplarında <b>Saniye Çizmelioğlu</b>, Kürsü’de <b>P. Saniye Talaslı</b> imzasıyla.</span></p>
+  <div class="imza">
+    <div class="sh" style="margin-bottom:0"><div><p class="eye" data-r>Okullarda, sahnede, çocuklarla</p><h3 data-r>Yazar <i>imza günleri</i></h3></div><p class="lead" data-r style="max-width:44ch;margin:0">Kitaplarımın çocuklarla buluştuğu söyleşiler, sahne gösterileri ve imza günlerinden kareler.</p></div>
+    <div class="gal" id="gal"></div>
+  </div>
 </div></section>
 
 <style>
@@ -740,6 +758,7 @@ body.go .bgm{opacity:1}
 </div>
 <div class="mcta" id="mcta"><a class="b p" href="#iletisim">Ön görüşme talep et<span class="ar"><svg><use href="#arr"/></svg></span></a></div>
 
+<div id="lb" role="dialog" aria-modal="true" aria-label="İmza günleri fotoğrafı"><span class="ct" id="lbc"></span><button id="lbp" aria-label="Önceki fotoğraf">←</button><img id="lbi" alt=""><button id="lbn" aria-label="Sonraki fotoğraf">→</button><button class="x" id="lbx" aria-label="Kapat">×</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
@@ -894,6 +913,19 @@ cards.forEach(c=>{const a=c.querySelector('audio'),b=c.querySelector('.pp'),r=c.
  const go=d=>{const w=r.querySelector('.bk').offsetWidth+22;r.scrollBy({left:d*w,behavior:'smooth'})};
  $('#bkp').addEventListener('click',()=>go(-1));$('#bkn').addEventListener('click',()=>go(1));
  r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}})}
+
+/* imza günleri gallery */
+{const G=[["imza-1.jpg","Bordo kadife sahne perdelerinin arasında kollarını açmış duran Saniye Talaslı"],["imza-2.jpg","Okulda düzenlenen imza günü ve sahne gösterisinden kolaj; kitap kapakları ve imza masası"],["imza-4.jpg","Okul salonunda yere oturmuş, söyleşiyi dinleyen kalabalık bir öğrenci grubu"],["imza-3.jpg","Okul konferans salonunda sahnede öğrencilere hikâye anlatırken"],["imza-5.jpg","Şapkalı kostümüyle masada öğrencilerin kitaplarını imzalarken"],["imza-6.jpg","Masada dizili kitaplar ve söyleşiyi bekleyen öğrenciler"],["imza-7.jpg","Okul salonunda müzik eşliğinde yapılan söyleşi"]];
+ const g=$('#gal');g.innerHTML=G.map((x,i)=>`<button data-i="${i}" data-r aria-label="Fotoğrafı büyüt: ${x[1]}"><img src="imza/${x[0]}" alt="${x[1]}" loading="lazy"></button>`).join('');
+ const lb=$('#lb'),li=$('#lbi'),lc=$('#lbc');let k=0,last=null;
+ const show=i=>{k=(i+G.length)%G.length;li.src='imza/'+G[k][0];li.alt=G[k][1];lc.textContent=(k+1)+' / '+G.length};
+ const open=i=>{last=document.activeElement;show(i);lb.classList.add('on');document.body.style.overflow='hidden';if(window.__l)__l.stop();$('#lbx').focus()};
+ const close=()=>{lb.classList.remove('on');document.body.style.overflow='';if(window.__l)__l.start();if(last)last.focus()};
+ g.addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(+b.dataset.i)});
+ $('#lbp').addEventListener('click',()=>show(k-1));$('#lbn').addEventListener('click',()=>show(k+1));$('#lbx').addEventListener('click',close);
+ lb.addEventListener('click',e=>{if(e.target===lb)close()});
+ addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(k+1);if(e.key==='ArrowLeft')show(k-1)});
+ let sx=null;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(k+(d<0?1:-1));sx=null})}
 
 /* nav + mobile cta */
 const nav=$('#nav'),mc=$('#mcta');let ly=0;

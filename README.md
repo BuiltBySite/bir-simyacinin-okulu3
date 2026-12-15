@@ -15,6 +15,7 @@ Tek sayfalık, statik tanıtım web sitesi. Derleme gerektirmez: `index.html` do
 - `somatik-dans.jpg` — Somatik Boşaltım Dansı bölümü görseli
 - `barok.jpg`, `psiko-dans.jpg`, `hayat-haritasi.jpg` — bölüm görselleri
 - `kitaplar/` — kitap kapakları
+- `imza/` — yazar imza günleri fotoğrafları
 - `media/` — nefes egzersizi videosu, Mantralarım ses kayıtları ve fon müziği (`arka-plan-muzigi.mp3`)
 - `zihin-kodlama.html` — Zihin Kodlama başvuru formu
 - `rezervasyon.html` — seans rezervasyon talebi formu (doğum tarihi/saati/yeri alanlarıyla)
