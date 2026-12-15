@@ -13,14 +13,16 @@ Tek sayfalık, statik tanıtım web sitesi. Derleme gerektirmez: `index.html` do
 - `logo.webp` — okul mührü
 - `kirmizi-portre.jpg` — kurucu öğretisi görseli
 - `somatik-dans.jpg` — Somatik Boşaltım Dansı bölümü görseli
+- `barok.jpg`, `psiko-dans.jpg`, `hayat-haritasi.jpg` — bölüm görselleri
+- `media/` — nefes egzersizi videosu ve Mantralarım ses kayıtları
 - `zihin-kodlama.html` — Zihin Kodlama başvuru formu
 - `rezervasyon.html` — seans rezervasyon talebi formu (doğum tarihi/saati/yeri alanlarıyla)
 - `form-config.js` — iki formun ortak gönderim ayarı: `key` alanına web3forms.com erişim anahtarı yazılınca başvurular e-postaya gelir
 
 ## Bölümler
-Kurucu · En Büyük Farkım · Zihni Nasıl Tasarlıyoruz · SİMYA Metodu · Nefes ve Meditasyon · Somatik Boşaltım Dansı · Eğitimler · Seanslar (nefes pratikleri, rezervasyon) · Bilinç Haritalarınız · Meditasyon ve Mantralar · VIP Dönüşüm Paketleri · Numerolojik Analizler · Astrolojik Analizler · İletişim
+Kurucu · Geçmişin Sarayı · En Büyük Farkım · Zihni Nasıl Tasarlıyoruz · SİMYA Metodu · Nefes ve Meditasyon · Somatik Boşaltım Dansı · Psiko Dans ve Flow Dans · Eğitimler · Seanslar (nefes pratikleri, rezervasyon) · Hayat Yolu Haritalarınız · Bilinç Haritalarınız · Meditasyon ve Mantralar · Mantralarım · VIP Dönüşüm Paketleri · Numerolojik Analizler · Astrolojik Analizler · İletişim
 
 ## Yapılacaklar
 - `form-config.js` içine web3forms erişim anahtarını yaz.
-- Nefes pratikleri videolarını Seanslar bölümündeki “Nefes pratikleri” alanına ekle.
+- `index.html` içindeki `const WA=''` satırına WhatsApp numarasını yaz (ör. 905321234567); dans sınıfı kayıt butonları o numaraya yönlenir.
 - İletişim bölümüne telefon, e-posta ve Instagram bilgilerini ekle.
