@@ -19,6 +19,7 @@ Tek sayfalık, statik tanıtım web sitesi. Derleme gerektirmez: `index.html` do
 - `media/` — nefes egzersizi videosu, Mantralarım ses kayıtları ve fon müziği (`arka-plan-muzigi.mp3`)
 - `zihin-kodlama.html` — Zihin Kodlama başvuru formu
 - `kitaplarim.html` — Kitaplarım ve yazar imza günleri sayfası
+- `yorumlar.html` — müşteri yorumları sayfası. Yeni yorum eklemek için görseli `yorumlar/` klasörüne koyup sayfadaki `const Y=[...]` listesine bir satır ekleyin: `["dosya.jpg","Konu","kısa alıntı"]`
 - `rezervasyon.html` — seans rezervasyon talebi formu (doğum tarihi/saati/yeri alanlarıyla)
 - `form-config.js` — iki formun ortak gönderim ayarı: `key` alanına web3forms.com erişim anahtarı yazılınca başvurular e-postaya gelir
 
