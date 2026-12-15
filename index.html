@@ -296,6 +296,39 @@ body.go .hc h1 .ch{transform:none;opacity:1}
 </div></section>
 
 <style>
+#kitaplar{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 85%,rgba(210,176,106,.13),transparent 55%),linear-gradient(180deg,var(--bg),#120a09)}
+.shelf{position:relative;margin-top:64px}
+.bk-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,2.4vw,40px);align-items:end;padding:0 8px}
+.bk{margin:0;text-align:center;perspective:900px}
+.bk .cv{display:block;position:relative;transform-style:preserve-3d;transition:transform .9s var(--ease),filter .6s}
+.bk img{display:block;width:100%;max-width:230px;height:auto;margin:0 auto;filter:drop-shadow(0 26px 22px rgba(0,0,0,.65)) drop-shadow(0 0 0 rgba(210,176,106,0));transition:filter .6s}
+.bk:hover .cv{transform:translateY(-16px) rotateY(-12deg) rotateX(4deg)}
+.bk:hover img{filter:drop-shadow(0 40px 30px rgba(0,0,0,.7)) drop-shadow(0 0 28px rgba(210,176,106,.35))}
+.bk figcaption{margin-top:30px}
+.bk b{display:block;font:400 clamp(20px,1.6vw,24px)/1.15 "Cormorant Garamond",serif;color:var(--ink);text-wrap:balance}
+.bk span{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
+.bk em{display:inline-block;margin-top:10px;font-style:normal;font-size:12px;font-weight:500;color:var(--gold);padding:3px 10px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line)}
+.plank{height:16px;margin:-2px 0 0;border-radius:3px;background:linear-gradient(180deg,#5a3a22,#2e1c10 60%,#1a0f08);box-shadow:0 24px 40px -10px rgba(0,0,0,.9),inset 0 1px 0 rgba(243,223,174,.25)}
+.bk-row+.plank{margin-top:-36px;position:relative;z-index:-1}
+.names{margin-top:40px;display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:center;font-size:14px;color:var(--mute)}.names b{color:var(--gold2);font-weight:500}
+.bknav{display:none}
+@media(max-width:900px){
+ .bk-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:22px;padding:10px max(5vw,20px) 20px;margin:0 calc(-1*max(5vw,20px));scrollbar-width:none}.bk-row::-webkit-scrollbar{display:none}
+ .bk{flex:0 0 62%;scroll-snap-align:center}.bk img{max-width:210px}
+ .bk-row+.plank{display:none}
+ .bknav{display:flex;justify-content:center;gap:10px;margin-top:10px}.bknav button{width:48px;height:48px;border-radius:50%;border:0;background:rgba(241,233,220,.08);color:var(--ink);font-size:20px;cursor:pointer}
+}
+</style>
+<section id="kitaplar" class="band"><div class="wrap">
+  <div class="sh"><div><p class="eye" data-r>Yazar</p><h2 data-r>Kitap<i>larım</i></h2></div><p class="lead" data-r style="max-width:46ch;margin:0">Çocuklar için hikâyeler, İngilizce bir okuma kitabı ve Kürsü: kelimelerle yapılan simya.</p></div>
+  <div class="shelf">
+    <div class="bk-row" id="bkr" tabindex="0" aria-label="Kitaplar"></div>
+    <div class="bknav"><button id="bkp" aria-label="Önceki kitap">←</button><button id="bkn" aria-label="Sonraki kitap">→</button></div>
+  </div>
+  <p class="names" data-r><span>Çocuk kitaplarında <b>Saniye Çizmelioğlu</b>, Kürsü’de <b>P. Saniye Talaslı</b> imzasıyla.</span></p>
+</div></section>
+
+<style>
 #metod{background:var(--bg2);overflow:hidden}
 .mh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;padding-top:clamp(90px,12vw,160px)}
 .pin{height:100svh;display:flex;align-items:center}
@@ -717,7 +750,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const AR='<span class="ar"><svg><use href="#arr"/></svg></span>';
 
 /* menu */
-const MN=[["kurucu","Kurucu"],["barok","Geçmişin Sarayı"],["fark","En Büyük Farkım"],["yolculuk","Zihni Nasıl Tasarlıyoruz"],["metod","SİMYA Metodu"],["nefes","Nefes ve Meditasyon"],["dans","Somatik Boşaltım Dansı"],["psiko","Psiko Dans ve Flow Dans"],["egitimler","Eğitimler"],["seanslar","Seanslar"],["rezervasyon.html","Seans Rezervasyonu"],["hayat","Hayat Yolu Haritalarınız"],["harita","Bilinç Haritalarınız"],["mantra","Meditasyon ve Mantralar"],["mantralarim","Mantralarım"],["vip","VIP Dönüşüm Paketleri"],["numeroloji","Numerolojik Analizler"],["astroloji","Astrolojik Analizler"],["iletisim","İletişim"],["zihin-kodlama.html","Zihin Kodlama formu"]];
+const MN=[["kurucu","Kurucu"],["barok","Geçmişin Sarayı"],["fark","En Büyük Farkım"],["yolculuk","Zihni Nasıl Tasarlıyoruz"],["kitaplar","Kitaplarım"],["metod","SİMYA Metodu"],["nefes","Nefes ve Meditasyon"],["dans","Somatik Boşaltım Dansı"],["psiko","Psiko Dans ve Flow Dans"],["egitimler","Eğitimler"],["seanslar","Seanslar"],["rezervasyon.html","Seans Rezervasyonu"],["hayat","Hayat Yolu Haritalarınız"],["harita","Bilinç Haritalarınız"],["mantra","Meditasyon ve Mantralar"],["mantralarim","Mantralarım"],["vip","VIP Dönüşüm Paketleri"],["numeroloji","Numerolojik Analizler"],["astroloji","Astrolojik Analizler"],["iletisim","İletişim"],["zihin-kodlama.html","Zihin Kodlama formu"]];
 $('#mnl').innerHTML=MN.map((m,i)=>`<li><a href="${m[0].endsWith('.html')?m[0]:'#'+m[0]}" style="transition-delay:${.15+i*.04}s"><small>${String(i+1).padStart(2,'0')}</small>${m[1]}</a></li>`).join('');
 const mb=$('#mb');
 const setM=o=>{document.body.classList.toggle('mo',o);mb.setAttribute('aria-expanded',o);if(window.__l)o?__l.stop():__l.start()};
@@ -854,6 +887,13 @@ cards.forEach(c=>{const a=c.querySelector('audio'),b=c.querySelector('.pp'),r=c.
  ui();
  if(!off)setTimeout(()=>play().then(rm).catch(()=>{ST.textContent='Dokununca başlar';['pointerdown','keydown','touchstart'].forEach(t=>addEventListener(t,first,true))}),RM?200:2000);
 }
+
+/* books */
+{const BK=[["kursu","Kürsü","P. Saniye Talaslı",""],["helvaci-dede","Küfür Alıp Satan Helvacı Dede","Saniye Çizmelioğlu · Liman","Çocuk"],["evini-sirtinda-tasiyan-cocuk","Evini Sırtında Taşıyan Çocuk","Saniye Çizmelioğlu","Çocuk"],["tuaf-ayaklar","Tuaf Ayaklar Kabilesi","Saniye Çizmelioğlu · Liman","Çocuk"],["dodo","Travel to Pumpkin’s Hotel with Dodo","Saniye Çizmelioğlu · Torun","İngilizce · A1"]];
+ const r=$('#bkr');r.innerHTML=BK.map(b=>`<figure class="bk" data-r><span class="cv"><img src="kitaplar/${b[0]}.webp" alt="${b[1]} kitabının kapağı" loading="lazy"></span><figcaption><b>${b[1]}</b><span>${b[2]}</span>${b[3]?`<em>${b[3]}</em>`:''}</figcaption></figure>`).join('');
+ const go=d=>{const w=r.querySelector('.bk').offsetWidth+22;r.scrollBy({left:d*w,behavior:'smooth'})};
+ $('#bkp').addEventListener('click',()=>go(-1));$('#bkn').addEventListener('click',()=>go(1));
+ r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}})}
 
 /* nav + mobile cta */
 const nav=$('#nav'),mc=$('#mcta');let ly=0;
