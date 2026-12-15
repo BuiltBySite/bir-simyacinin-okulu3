@@ -159,14 +159,21 @@ body.go .hc h1 .ch{transform:none;opacity:1}
 
 <style>
 #man{padding:clamp(110px,14vw,200px) 0}
-#man #mt{font:300 clamp(30px,4.2vw,62px)/1.2 "Cormorant Garamond",serif;margin:0;max-width:20ch;letter-spacing:-.01em}
+#man .mg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(40px,6vw,100px);align-items:center}
+#man #mt{font:300 clamp(30px,3.8vw,56px)/1.2 "Cormorant Garamond",serif;margin:0;max-width:20ch;letter-spacing:-.01em}
+#man .art{position:relative;aspect-ratio:1194/1317;border-radius:4px;overflow:hidden;box-shadow:0 40px 100px -30px rgba(0,0,0,.8)}
+#man .art img{width:100%;height:110%;object-fit:cover;display:block}
+#man .art::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(210,176,106,.25);pointer-events:none}
+@media(max-width:860px){#man .mg{grid-template-columns:1fr}#man .art{max-width:460px}}
 #man .wd{opacity:.16;transition:opacity .3s}#man .wd.on{opacity:1}#man .wd.gd{color:var(--gold2);font-style:italic}
 #man .sig{margin-top:36px;display:flex;align-items:center;gap:16px;color:var(--mute);font-size:14px}#man .sig b{font:italic 400 24px "Cormorant Garamond",serif;color:var(--gold)}
 </style>
-<section id="man"><div class="wrap">
+<section id="man"><div class="wrap mg"><div>
   <p class="eye" data-r>Kurucu öğretimiz</p>
   <p id="mt">İnsan yalnızca geçmiş deneyimlerinden ibaret değildir. Kendi düşüncelerini, duygularını, bedensel tepkilerini ve davranışlarını tanıdıkça yeni seçimler geliştirebilir.</p>
   <div class="sig" data-r><b>Saniye Talaslı</b>Kurucu öğreti belgesi</div>
+  </div>
+  <div class="art" data-clip><img src="kirmizi-portre.jpg" alt="Kırmızı fırça darbeleriyle boyanmış, başında altın yörüngeler parlayan, gözleri kapalı bir kadın portresi ve el yazısıyla “Bir gün bana ‘Nasıl başardın?’ diye sorarsanız, en çok ‘başaramadıklarımı’ anlatacağım…” sözleri" data-par="-6"></div>
 </div></section>
 
 <style>
@@ -194,6 +201,54 @@ body.go .hc h1 .ch{transform:none;opacity:1}
       <div><b>Dönüşüm Tasarımcısı</b><span>Kişiye özel dönüşüm yolları kurgular</span></div>
       <div><b>Kurucu</b><span>Bir Simyacının Okulu</span></div>
       <div><b>SİMYA Metodu</b><span>Okulun beş aşamalı özgün yöntemi</span></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#yolculuk{background:radial-gradient(ellipse at 85% 10%,rgba(61,15,19,.55),transparent 55%),var(--bg)}
+.jr{list-style:none;padding:0;margin:56px 0 0;border-top:1px solid var(--line)}
+.jr li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line)}
+.jr .gl{font:italic 300 40px/1 "Cormorant Garamond",serif;color:var(--gold)}
+.jr p{margin:0;font:400 clamp(22px,2.3vw,32px)/1.3 "Cormorant Garamond",serif;color:var(--ink);max-width:36ch}
+.more{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);margin-top:clamp(100px,12vw,170px);align-items:start}
+.more h3{font-size:clamp(34px,3.8vw,54px);line-height:1.08}.more h3 i{color:var(--gold2)}
+.more .tx p{color:var(--mute);margin:0 0 18px;font-size:17px}.more .tx p.hi{color:var(--ink);font:italic 300 clamp(22px,2vw,27px)/1.4 "Cormorant Garamond",serif}
+.rooms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:56px}
+.rm{position:relative;padding:30px 22px 26px;border-radius:120px 120px 6px 6px;background:linear-gradient(180deg,#1f1311,#0d0807);box-shadow:inset 0 0 0 1px var(--line);text-align:center;min-height:300px;display:flex;flex-direction:column;align-items:center;transition:transform .7s var(--ease),box-shadow .5s}
+.rm:hover{transform:translateY(-8px);box-shadow:inset 0 0 0 1px var(--gold),0 30px 60px -20px rgba(210,176,106,.25)}
+.rm svg{width:60px;height:60px;color:var(--gold);margin:18px 0 auto}
+.rm b{display:block;font:400 25px/1.15 "Cormorant Garamond",serif;color:var(--gold2);margin:24px 0 10px}
+.rm span{font-size:14px;color:var(--mute);line-height:1.55}
+.way{margin-top:clamp(100px,12vw,170px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,100px);padding-top:56px;border-top:1px solid var(--line)}
+.way p{color:var(--mute);margin:0 0 18px;font-size:17px;max-width:60ch}
+.way blockquote{margin:30px 0 0;padding:0;font:300 clamp(28px,3.2vw,46px)/1.22 "Cormorant Garamond",serif;color:var(--ink)}.way blockquote em{color:var(--gold2)}
+@media(max-width:1080px){.rooms{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.more,.way{grid-template-columns:1fr}.jr li{grid-template-columns:44px minmax(0,1fr);gap:12px}.jr .gl{font-size:30px}}
+@media(max-width:600px){.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}.rm{min-height:250px;padding:24px 14px}.rm:last-child{grid-column:1/-1}.rm b{font-size:22px}}
+</style>
+<section id="yolculuk" class="band"><div class="wrap">
+  <p class="eye" data-r>Zihni nasıl tasarlıyoruz</p>
+  <h2 data-r>Kendine Giden Yol’da <i>nasıl bir yolculuk yapacağız?</i></h2>
+  <ol class="jr" id="jr"></ol>
+
+  <div class="more">
+    <div><p class="eye" data-r>Bir Simyacının Okulu</p><h3 data-r>Bir mekândan <i>daha fazlası</i></h3></div>
+    <div class="tx" data-r>
+      <p>BSO’yu yalnızca seansların verildiği veya eğitimlerin düzenlendiği bir merkez olarak tasarlamadım.</p>
+      <p class="hi">Benim hayalim, insanın kendisini farklı kapılardan keşfedebileceği yaşayan bir öğrenme ve deneyim alanı oluşturmaktı.</p>
+      <p>Bilinçaltı odasında kendi hikâyesiyle karşılaşabileceği, astroloji laboratuvarında gökyüzünün sembolik dilini inceleyebileceği, numeroloji sarayında sayıların kadim anlamlarını keşfedebileceği, simya odasında dönüşümün yaratıcı yöntemleriyle tanışabileceği, nefes alanında ise bedeniyle ve yaşamla yeniden temas kurabileceği bir okul...</p>
+      <p>Bütün bu alanların ortak amacı, insanın kendi yaşamının pasif izleyicisi olmaktan çıkıp bilinçli bir katılımcısı olmasına eşlik etmek.</p>
+    </div>
+  </div>
+  <div class="rooms" id="rooms"></div>
+
+  <div class="way">
+    <div><p class="eye" data-r>Saniye Talaslı</p><h3 data-r style="font-size:clamp(34px,3.8vw,54px)">Benim <i style="color:var(--gold2)">yolum</i></h3></div>
+    <div data-r>
+      <p>Bugün kendimi yalnızca bir uygulayıcı, yazar veya okul kurucusu olarak tanımlamıyorum.</p>
+      <p>Ben insanın görünmeyen dünyasını merak eden, farklı bilgi alanlarını bir araya getiren, araştıran, sorgulayan ve öğrendiklerini yeni deneyimlere dönüştürmeye çalışan bir yolcuyum.</p>
+      <blockquote>Çünkü inanıyorum ki insanın en büyük keşfi, kendisini baştan sona tanıdığına inandığı anda değil, <em>kendisine yeniden sorular sormaya cesaret ettiği anda</em> başlar.</blockquote>
     </div>
   </div>
 </div></section>
@@ -245,6 +300,31 @@ body.go .hc h1 .ch{transform:none;opacity:1}
       <div><b>Somatik farkındalık</b><span>Bedeni ve sinir sistemini dinlemek</span></div>
       <div><b>Sessiz meditasyon</b><span>Düşünceyi izleyen tanıklık hali</span></div>
     </div>
+  </div>
+</div></section>
+
+<style>
+#dans{position:relative;overflow:hidden;background:linear-gradient(180deg,#0a0706,#1a0608 50%,#0a0706)}
+#dans .dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:center}
+#dans .ph{position:relative;aspect-ratio:860/941;border-radius:4px;overflow:hidden}
+#dans .ph img{width:100%;height:112%;object-fit:cover;display:block}
+#dans .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,7,6,.45),transparent 35%)}
+#dans h2 i{color:#ff9c8a}
+#dans .q{font:italic 300 clamp(26px,2.6vw,36px)/1.3 "Cormorant Garamond",serif;color:var(--ink);margin:28px 0 0;padding-left:22px;border-left:1px solid #c8302a}
+#dans .rh{margin-top:34px;font:400 clamp(28px,3vw,42px)/1.1 "Cormorant Garamond",serif;color:var(--gold2)}
+#dans .rh::before{content:"∞";display:block;font-size:28px;color:var(--gold);margin-bottom:8px}
+#dans .tags{list-style:none;padding:0;margin:30px 0 0;display:flex;flex-wrap:wrap;gap:10px}#dans .tags li{padding:9px 18px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(200,48,42,.55);font-size:14px}
+@media(max-width:860px){#dans .dg{grid-template-columns:1fr}}
+</style>
+<section id="dans" class="band"><div class="wrap dg">
+  <div class="ph" data-clip><img src="somatik-dans.jpg" alt="Arkasında uçuşan kırmızı kumaşla sahnede dans eden, kırmızı elbiseli kıvırcık saçlı kadın" data-par="-6"></div>
+  <div>
+    <p class="eye" data-r>Bütünleyici modül</p>
+    <h2 data-r>Somatik Boşaltım <i>Dansı</i></h2>
+    <p class="q" data-r>Hayatın asıl sanatı, hiçbir şeye tutunmadan her şeyle derin bir bağ kurabilmektir.</p>
+    <p class="lead" data-r>Bir rutine tutunmadan dans ederek ilk bırakışlarınızı somatik dansla tamamlıyoruz. Beden, zihnin taşıyamadığını hareketle bırakır; frekans ve ritim, dönüşümü bedene yerleştirir.</p>
+    <ul class="tags" data-r><li>Serbest hareket</li><li>Bedensel boşaltım</li><li>Ritim ve frekans</li><li>Grup ve birebir</li></ul>
+    <p class="rh" data-r>Her şey kendi ritmiyle ilerler…</p>
   </div>
 </div></section>
 
@@ -457,7 +537,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const AR='<span class="ar"><svg><use href="#arr"/></svg></span>';
 
 /* menu */
-const MN=[["kurucu","Kurucu"],["metod","SİMYA Metodu"],["nefes","Nefes ve Meditasyon"],["egitimler","Eğitimler"],["seanslar","Seanslar"],["harita","Bilinç Haritalarınız"],["mantra","Meditasyon ve Mantralar"],["vip","VIP Dönüşüm Paketleri"],["numeroloji","Numerolojik Analizler"],["astroloji","Astrolojik Analizler"],["iletisim","İletişim"],["zihin-kodlama.html","Zihin Kodlama formu"]];
+const MN=[["kurucu","Kurucu"],["yolculuk","Zihni Nasıl Tasarlıyoruz"],["metod","SİMYA Metodu"],["nefes","Nefes ve Meditasyon"],["dans","Somatik Boşaltım Dansı"],["egitimler","Eğitimler"],["seanslar","Seanslar"],["harita","Bilinç Haritalarınız"],["mantra","Meditasyon ve Mantralar"],["vip","VIP Dönüşüm Paketleri"],["numeroloji","Numerolojik Analizler"],["astroloji","Astrolojik Analizler"],["iletisim","İletişim"],["zihin-kodlama.html","Zihin Kodlama formu"]];
 $('#mnl').innerHTML=MN.map((m,i)=>`<li><a href="${m[0].endsWith('.html')?m[0]:'#'+m[0]}" style="transition-delay:${.15+i*.04}s"><small>${String(i+1).padStart(2,'0')}</small>${m[1]}</a></li>`).join('');
 const mb=$('#mb');
 const setM=o=>{document.body.classList.toggle('mo',o);mb.setAttribute('aria-expanded',o);if(window.__l)o?__l.stop():__l.start()};
@@ -477,16 +557,21 @@ const gold=["geçmiş","yeni","seçimler"];
 $('#mt').innerHTML=$('#mt').textContent.split(' ').map(w=>`<span class="wd${gold.some(g=>w.startsWith(g))?' gd':''}">${w}</span>`).join(' ');
 
 /* method */
-const S=[["S","Saptama","Eski örüntüleri fark etmek.","Gözlem günlüğü, beden taraması, tetikleyici kaydı."],["İ","İdrak","İnançları ve anlamları çözümlemek.","Bilinç haritası, inanç sorgulaması, sembol çalışması."],["M","Merkezlenme","Beden ve sinir sistemi farkındalığı.","Bilinçli nefes, ses ve handpan, somatik farkındalık."],["Y","Yeniden yapılanma","Otomatik tepkilerin yerine değerlerle uyumlu yeni düşünce ve davranışlar geliştirmek.","Bilişsel yeniden değerlendirme, imgeleme, davranış provası."],["A","Aktarım","Öğrenilenleri günlük hayata taşımak, ilerlemeyi değerlendirmek ve yeni alışkanlıkları sürdürmek.","Haftalık uygulama, günlük, takip görüşmesi, davranış hedefleri."]];
+const S=[["S","Saptama","Eski örüntüleri fark etmek.","Gözlem günlüğü, beden taraması, tetikleyici kaydı."],["İ","İdrak","İnançları ve anlamları çözümlemek.","Bilinç haritası, inanç sorgulaması, sembol çalışması."],["M","Merkezlenme","Beden ve sinir sistemi farkındalığı.","Bilinçli nefes, ses ve handpan, somatik farkındalık."],["Y","Yeniden yapılanma","Otomatik tepkilerin yerine değerlerle uyumlu yeni düşünce ve davranışlar geliştirmek.","Bilişsel yeniden değerlendirme, imgeleme, davranış provası."],["A","Frekans ve Dans","Ses, titreşim ve somatik dansla dönüşümü bedene yerleştirmek; öğrenilenleri hareketle günlük hayata taşımak.","Ses ve frekans çalışmaları, handpan, somatik boşaltım dansı, serbest hareket."]];
 $('#trk').innerHTML=`<div class="st cap"><h3>Beş aşama,<br><i style="color:var(--gold2)">tek dönüşüm.</i></h3><p>Kaydırdıkça yolculuğun her aşamasını keşfedin.</p></div>`+S.map((s,i)=>`<article class="st"><span class="L" aria-hidden="true">${s[0]}</span><span class="k">Aşama ${i+1} / 5</span><h3>${s[1]}</h3><p>${s[2]}</p><small>Araçlar: ${s[3]}</small></article>`).join('');
 $('#prog').innerHTML=S.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
 const trk=$('#trk');trk.addEventListener('scroll',()=>{const c=trk.querySelectorAll('.st:not(.cap)'),x=trk.scrollLeft+trk.clientWidth/2;let b=0;c.forEach((e,i)=>{if(e.offsetLeft<x)b=i});$$('#prog i').forEach((d,i)=>d.classList.toggle('on',i===b))},{passive:true});
 
 /* education */
-const E=[["I","Bilinç haritası",2,"Düşünce, duygu, inanç ve davranış arasındaki bağı keşfetmek. Kişi kendine şu soruları sorar: Kendim hakkında neye inanıyorum? Hangi olaylarda aynı tepkiyi veriyorum?"],["II","Aile ve kök örüntüler",2,"Öğrenilmiş roller, bağlanma biçimleri ve sınırlar. Aile hikâyesinde tekrar eden temaları genogram çalışmasıyla görünür kılmak."],["III","Beden ve sinir sistemi",3,"Nefes, ses, handpan ve somatik farkındalıkla bedenin verdiği sinyalleri tanımak ve düzenlemeyi öğrenmek."],["IV","Semboller ve iç dünya",2,"Rüyalar, metaforlar ve kişisel anlam dünyası. İç imgelerin kişinin kendi hikâyesini nasıl anlattığını keşfetmek."],["V","Yeni kimlik ve yaşam",3,"Yeni yaşam davranışlarını oluşturmak. Örnek: “Hayır diyemiyorum” örüntüsünün yerine küçük bir durumda hayır demeyi prova etmek."]];
-$('#tl').innerHTML=E.map((e,i)=>`<div style="flex:${e[2]}" data-i="${i}">${e[1]} · ${e[2]} hf</div>`).join('');
-$('#ac').innerHTML=E.map((e,i)=>`<div class="ai" data-r><button aria-expanded="false" data-i="${i}"><span class="n">${e[0]}</span><h3>${e[1]}</h3><span class="wk">${e[2]} hafta</span><span class="pm" aria-hidden="true"></span></button><div class="bd"><div><p>${e[3]}</p></div></div></div>`).join('');
+const E=[["I","Bilinç haritası",2,"Düşünce, duygu, inanç ve davranış arasındaki bağı keşfetmek. Kişi kendine şu soruları sorar: Kendim hakkında neye inanıyorum? Hangi olaylarda aynı tepkiyi veriyorum?"],["II","Aile ve kök örüntüler",2,"Öğrenilmiş roller, bağlanma biçimleri ve sınırlar. Aile hikâyesinde tekrar eden temaları genogram çalışmasıyla görünür kılmak."],["III","Beden ve sinir sistemi",3,"Nefes, ses, handpan ve somatik farkındalıkla bedenin verdiği sinyalleri tanımak ve düzenlemeyi öğrenmek."],["IV","Semboller ve iç dünya",2,"Rüyalar, metaforlar ve kişisel anlam dünyası. İç imgelerin kişinin kendi hikâyesini nasıl anlattığını keşfetmek."],["V","Yeni kimlik ve yaşam",3,"Yeni yaşam davranışlarını oluşturmak. Örnek: “Hayır diyemiyorum” örüntüsünün yerine küçük bir durumda hayır demeyi prova etmek."],["VI","Somatik boşaltım dansı",0,"Bir rutine tutunmadan dans ederek ilk bırakışlarınızı somatik dansla tamamlıyoruz. Ritim, frekans ve serbest hareketle bedende biriken yükü boşaltmak."]];
+$('#tl').innerHTML=E.filter(e=>e[2]).map((e,i)=>`<div style="flex:${e[2]}" data-i="${i}">${e[1]} · ${e[2]} hf</div>`).join('');
+$('#ac').innerHTML=E.map((e,i)=>`<div class="ai" data-r><button aria-expanded="false" data-i="${i}"><span class="n">${e[0]}</span><h3>${e[1]}</h3><span class="wk">${e[2]?e[2]+' hafta':'Bütünleyici modül'}</span><span class="pm" aria-hidden="true"></span></button><div class="bd"><div><p>${e[3]}</p></div></div></div>`).join('');
 const openE=i=>{$$('.ai').forEach((a,j)=>{const o=j===i&&!a.classList.contains('o');a.classList.toggle('o',o);a.querySelector('button').setAttribute('aria-expanded',o)});$$('#tl div').forEach((d,j)=>d.classList.toggle('on',$$('.ai')[j].classList.contains('o')))};
+const J=["Bilinci susturup bilinçaltı ile diyalog kuracağız.","Bilinen zaman ve mekânın dışına çıkacağız.","Bilincin (zihnin) ötesine geçerek algıda (bilinçdışında) değişimler sağlayan ve dönüşmemize yardım eden dört yoldan yürüyeceğiz.","Acıyla baş etmeyi öğrenecek, korkulardan özgürleşecek, hatıraları yeniden anlamlandıracağız.","Kara Kutu’muzdaki kayıtları temizleyip, sıfır noktasına gelip, geçmişi onarıp geleceği yapılandıracağız."];
+$('#jr').innerHTML=J.map(j=>`<li data-r><span class="gl">✦</span><p>${j}</p></li>`).join('');
+const RI={a:'<circle cx="30" cy="30" r="26" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M8 30q22-22 44 0q-22 22-44 0Z" fill="none" stroke="currentColor" stroke-width=".8"/><circle cx="30" cy="30" r="6" fill="currentColor"/>',b:'<circle cx="30" cy="30" r="26" fill="none" stroke="currentColor" stroke-width=".8"/><circle cx="30" cy="30" r="15" fill="none" stroke="currentColor" stroke-width=".6"/><circle cx="45" cy="30" r="3" fill="currentColor"/><path d="M30 4v8M30 48v8M4 30h8M48 30h8" stroke="currentColor" stroke-width=".8"/>',c:'<path d="M30 4 54 46H6Z" fill="none" stroke="currentColor" stroke-width=".8"/><text x="30" y="40" text-anchor="middle" font-family="Cormorant Garamond" font-size="20" fill="currentColor">9</text>',d:'<path d="M22 6h16M26 6v16L12 50a4 4 0 0 0 4 6h28a4 4 0 0 0 4-6L34 22V6" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M17 42h26" stroke="currentColor" stroke-width=".6"/><circle cx="27" cy="48" r="2" fill="currentColor"/><circle cx="34" cy="46" r="1.4" fill="currentColor"/>',e:'<path d="M4 24c8-8 14-8 22 0s14 8 22 0M4 36c8-8 14-8 22 0s14 8 22 0" fill="none" stroke="currentColor" stroke-width=".8"/><circle cx="30" cy="30" r="26" fill="none" stroke="currentColor" stroke-width=".5" opacity=".5"/>'};
+const RO=[["a","Bilinçaltı odası","Kendi hikâyesiyle karşılaşmak"],["b","Astroloji laboratuvarı","Gökyüzünün sembolik dilini incelemek"],["c","Numeroloji sarayı","Sayıların kadim anlamlarını keşfetmek"],["d","Simya odası","Dönüşümün yaratıcı yöntemleriyle tanışmak"],["e","Nefes alanı","Bedenle ve yaşamla yeniden temas kurmak"]];
+$('#rooms').innerHTML=RO.map(r=>`<article class="rm" data-r><svg viewBox="0 0 60 60" aria-hidden="true">${RI[r[0]]}</svg><b>${r[1]}</b><span>${r[2]}</span></article>`).join('');
 $$('.ai button').forEach(b=>b.addEventListener('click',()=>openE(+b.dataset.i)));openE(0);
 
 /* sessions */
