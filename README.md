@@ -13,10 +13,14 @@ Tek sayfalık, statik tanıtım web sitesi. Derleme gerektirmez: `index.html` do
 - `logo.webp` — okul mührü
 - `kirmizi-portre.jpg` — kurucu öğretisi görseli
 - `somatik-dans.jpg` — Somatik Boşaltım Dansı bölümü görseli
-- `zihin-kodlama.html` — Zihin Kodlama başvuru formu (gönderim için dosyadaki `CFG.key` alanına web3forms.com erişim anahtarı yazılmalı)
+- `zihin-kodlama.html` — Zihin Kodlama başvuru formu
+- `rezervasyon.html` — seans rezervasyon talebi formu (doğum tarihi/saati/yeri alanlarıyla)
+- `form-config.js` — iki formun ortak gönderim ayarı: `key` alanına web3forms.com erişim anahtarı yazılınca başvurular e-postaya gelir
 
 ## Bölümler
-Kurucu · Zihni Nasıl Tasarlıyoruz · SİMYA Metodu · Nefes ve Meditasyon · Somatik Boşaltım Dansı · Eğitimler · Seanslar · Bilinç Haritalarınız · Meditasyon ve Mantralar · VIP Dönüşüm Paketleri · Numerolojik Analizler · Astrolojik Analizler · İletişim
+Kurucu · En Büyük Farkım · Zihni Nasıl Tasarlıyoruz · SİMYA Metodu · Nefes ve Meditasyon · Somatik Boşaltım Dansı · Eğitimler · Seanslar (nefes pratikleri, rezervasyon) · Bilinç Haritalarınız · Meditasyon ve Mantralar · VIP Dönüşüm Paketleri · Numerolojik Analizler · Astrolojik Analizler · İletişim
 
 ## Yapılacaklar
+- `form-config.js` içine web3forms erişim anahtarını yaz.
+- Nefes pratikleri videolarını Seanslar bölümündeki “Nefes pratikleri” alanına ekle.
 - İletişim bölümüne telefon, e-posta ve Instagram bilgilerini ekle.

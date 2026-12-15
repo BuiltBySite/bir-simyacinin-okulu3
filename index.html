@@ -92,7 +92,7 @@ body.mo #mb i{transform:translateY(3.75px) rotate(45deg)}body.mo #mb i+i{width:2
 #mn{position:fixed;inset:0;z-index:55;background:#0b0706;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);clip-path:inset(0 0 100% 0);transition:clip-path 1s var(--ease);visibility:hidden}
 body.mo #mn{clip-path:inset(0);visibility:visible}
 #mn ol{list-style:none;margin:0;padding:120px max(5vw,20px) 40px;display:flex;flex-direction:column;justify-content:center;gap:2px;overflow:auto}
-#mn li{overflow:hidden}#mn a{display:inline-flex;align-items:baseline;gap:16px;color:var(--ink);text-decoration:none;font:300 clamp(28px,3.6vw,46px)/1.25 "Cormorant Garamond",serif;transform:translateY(105%);transition:transform .9s var(--ease),color .3s}
+#mn li{overflow:hidden}#mn a{display:inline-flex;align-items:baseline;gap:16px;color:var(--ink);text-decoration:none;font:300 clamp(24px,3vw,40px)/1.22 "Cormorant Garamond",serif;transform:translateY(105%);transition:transform .9s var(--ease),color .3s}
 #mn a small{font:400 12px Manrope,sans-serif;color:var(--gold);width:22px}
 body.mo #mn a{transform:none}#mn a:hover{color:var(--gold2);font-style:italic}
 #mn .ph{position:relative;overflow:hidden}#mn .ph img{width:100%;height:100%;object-fit:cover;opacity:.7;transform:scale(1.15);transition:transform 1.6s var(--ease)}body.mo #mn .ph img{transform:none}
@@ -204,6 +204,27 @@ body.go .hc h1 .ch{transform:none;opacity:1}
     </div>
   </div>
 </div></section>
+
+<style>
+#fark{position:relative;overflow:hidden;background:#0c0706;text-align:center;padding:clamp(110px,13vw,190px) 0;border-block:1px solid var(--line)}
+#fark .ring{position:absolute;left:50%;top:50%;width:min(900px,140vw);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;opacity:.55}
+#fark .ring svg{width:100%;height:100%;animation:spin 120s linear infinite}
+#fark .wrap{position:relative}
+#fark .eye{justify-content:center}#fark .eye::after{content:"";width:34px;height:1px;background:currentColor}
+#fark h2{font-size:clamp(44px,6.6vw,100px);line-height:1;max-width:14ch;margin:0 auto}
+#fark .lead{margin:30px auto 0;max-width:56ch;color:var(--ink);font-size:clamp(17px,1.4vw,20px)}
+#fark .end{margin:44px auto 0;font:italic 300 clamp(28px,3.2vw,46px)/1.2 "Cormorant Garamond",serif;color:var(--gold2)}
+#fark .end::before,#fark .end::after{content:"✦";font-style:normal;font-size:14px;color:var(--gold);margin:0 18px;vertical-align:middle}
+</style>
+<section id="fark">
+  <div class="ring" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="none" stroke="rgba(210,176,106,.35)" stroke-width=".3"/><circle cx="100" cy="100" r="80" fill="none" stroke="rgba(210,176,106,.22)" stroke-width=".3" stroke-dasharray="1 2"/><circle cx="100" cy="100" r="60" fill="none" stroke="rgba(120,25,30,.6)" stroke-width=".4"/><path d="M100 2 185 149H15Z" fill="none" stroke="rgba(210,176,106,.18)" stroke-width=".3"/></svg></div>
+  <div class="wrap">
+    <p class="eye" data-r>En büyük farkım</p>
+    <h2 data-r>Seanstan çıkmadan <i>dönüşürsünüz.</i></h2>
+    <p class="lead" data-r>Danışanlarımı seanstan çıkmadan dönüştürüp gönderiyorum. En büyük farkım bu; bu yüzden insanlar yıllardır bana geliyor.</p>
+    <p class="end" data-r>Her şey orada başlar ve orada biter.</p>
+  </div>
+</section>
 
 <style>
 #yolculuk{background:radial-gradient(ellipse at 85% 10%,rgba(61,15,19,.55),transparent 55%),var(--bg)}
@@ -331,6 +352,8 @@ body.go .hc h1 .ch{transform:none;opacity:1}
 <style>
 #egitimler{background:linear-gradient(180deg,var(--bg),var(--bg2))}
 .sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:56px}
+.cert{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:44px;padding:28px 30px;border-radius:10px;background:linear-gradient(120deg,rgba(210,176,106,.14),rgba(61,15,19,.35));box-shadow:inset 0 0 0 1px var(--gold)}
+.cert svg{width:58px;height:58px;color:var(--gold2);flex:none}.cert div{flex:1 1 260px}.cert b{display:block;font:400 28px/1.1 "Cormorant Garamond",serif;color:var(--gold2)}.cert span{color:var(--ink);font-size:16px}
 .tl{display:flex;gap:4px;margin-bottom:40px}.tl div{height:44px;border-radius:3px;background:rgba(210,176,106,.1);position:relative;overflow:hidden;display:flex;align-items:center;padding:0 14px;font-size:13px;color:var(--mute);white-space:nowrap;transition:background .4s,color .4s}
 .tl div.on{background:linear-gradient(90deg,#a57c3a,#d2b06a);color:#170e07;font-weight:500}
 .ac{border-top:1px solid var(--line)}
@@ -347,9 +370,9 @@ body.go .hc h1 .ch{transform:none;opacity:1}
 @media(max-width:700px){.ai button{grid-template-columns:44px minmax(0,1fr) 40px;gap:12px}.ai .wk{grid-column:2;grid-row:2;margin-top:-8px}.ai .pm{grid-column:3;grid-row:1/3;width:40px;height:40px}.ai .bd p{margin-left:56px}.tl div{padding:0;justify-content:center;font-size:0}}
 </style>
 <section id="egitimler" class="band"><div class="wrap">
-  <div class="sh"><div><p class="eye" data-r>12 haftalık temel eğitim</p><h2 data-r>Eğitimler</h2></div><p class="lead" data-r style="max-width:44ch;margin:0">Beş modül; kendini gözlemlemeyi, örüntülerini anlamayı ve yeni yaşam davranışları geliştirmeyi adım adım öğretir.</p></div>
-  <div class="tl" id="tl" data-r aria-hidden="true"></div>
+  <div class="sh"><div><p class="eye" data-r>Sertifikalı eğitim programları</p><h2 data-r>Eğitimler</h2></div><p class="lead" data-r style="max-width:44ch;margin:0">Kendini tanımak ya da bu yolda başkalarına eşlik etmek isteyenler için beş eğitim programı.</p></div>
   <div class="ac" id="ac"></div>
+  <div class="cert" data-r><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="26" r="18" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="32" cy="26" r="12" fill="none" stroke="currentColor" stroke-width=".7"/><path d="M24 41 19 60l13-6 13 6-5-19" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="m26.5 26 4 4 7-8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><div><b>Sertifikalar</b><span>Eğitimlerimiz uluslararası ve devlet onaylıdır.</span></div><a class="b g" href="#iletisim">Eğitim bilgisi al<span class="ar"><svg><use href="#arr"/></svg></span></a></div>
 </div></section>
 
 <style>
@@ -363,10 +386,52 @@ body.go .hc h1 .ch{transform:none;opacity:1}
 .cd .m{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--gold2);display:flex;justify-content:space-between}
 @media(max-width:1000px){.cs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.cs{grid-template-columns:1fr}.cd{min-height:300px}}
+.cd .lk{position:relative;z-index:1;margin-top:16px;color:var(--gold2);text-decoration:none;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px;min-height:44px}.cd .lk:hover{color:#fff}
+.np{margin-top:clamp(90px,11vw,150px)}
+.nh{font-size:clamp(36px,4.2vw,58px)}.nh i{color:var(--gold2)}
+.pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pc{padding:34px;border-radius:10px;background:linear-gradient(180deg,#1a100f,#0d0807);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column}
+.pc .vz{position:relative;height:260px;display:grid;place-items:center;margin-bottom:26px;border-radius:8px;background:radial-gradient(circle at 50% 45%,rgba(210,176,106,.1),transparent 65%)}
+.pc .vz svg{width:220px;height:200px}
+.pc .cue{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:italic 300 24px "Cormorant Garamond",serif;color:var(--gold2)}
+.pc h4{margin:0 0 10px;font:400 34px/1.1 "Cormorant Garamond",serif;color:var(--ink)}
+.pc p{margin:0 0 16px;color:var(--mute);font-size:15.5px}
+.pc .warn{font-size:13.5px;color:#e9b7a8;padding:12px 14px;border-radius:8px;background:rgba(200,48,42,.1);box-shadow:inset 0 0 0 1px rgba(200,48,42,.35)}
+.pc .b{margin-top:auto;align-self:flex-start}
+.fo{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffe2b0,#ff8a3d 40%,#c8302a 75%,#4a0b0b);box-shadow:0 0 60px rgba(255,120,50,.5),0 0 140px rgba(200,48,42,.4)}
+.fo.on{animation:pulse 1s cubic-bezier(.3,0,.2,1) infinite}
+@keyframes pulse{0%{transform:scale(1)}18%{transform:scale(.72)}100%{transform:scale(1)}}
+.rz{margin-top:clamp(70px,8vw,110px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:30px;padding:clamp(30px,4vw,52px);border-radius:12px;background:linear-gradient(120deg,#2a0d10,#140a09);box-shadow:inset 0 0 0 1px var(--gold)}
+.rz>div{flex:1 1 420px}.rz p:not(.eye){color:var(--mute);margin:16px 0 0;max-width:56ch}
+@media(max-width:860px){.pr{grid-template-columns:1fr}.pc{padding:26px}.rz .b,.pc .b{width:100%;justify-content:space-between}}
 </style>
 <section id="seanslar" class="band"><div class="wrap">
   <div class="sh"><div><p class="eye" data-r>Birebir ve grup</p><h2 data-r>Seanslar</h2></div><p class="lead" data-r style="max-width:44ch;margin:0">Her seans; ihtiyacınıza göre nefes, ses ve farkındalık araçlarıyla yeniden tasarlanır.</p></div>
   <div class="cs" id="cs"></div>
+
+  <div class="np">
+    <div class="sh" style="margin-bottom:40px"><div><p class="eye" data-r>Birlikte nefes alalım</p><h3 class="nh" data-r>Nefes <i>pratikleri</i></h3></div><p class="lead" data-r style="max-width:44ch;margin:0">Seanslarda kullandığımız nefes tekniklerinden ikisini şimdi deneyebilirsin. Pratik videoları yakında bu alana eklenecek.</p></div>
+    <div class="pr">
+      <article class="pc" data-r>
+        <div class="vz"><svg viewBox="0 0 200 180" aria-hidden="true"><path id="tri" d="M100 14 186 164H14Z" fill="none" stroke="rgba(210,176,106,.45)" stroke-width="1.2" stroke-linejoin="round"/><circle id="tdot" r="7" cx="100" cy="14" fill="#f3dfae" style="filter:drop-shadow(0 0 8px #d2b06a)"/></svg><span class="cue" id="tcue" aria-live="polite">Hazır olduğunda başla</span></div>
+        <h4>Üçgen nefes</h4>
+        <p>Nefesin üç eşit parçası: 4 saniye nefes al, 4 saniye tut, 4 saniye ver. Zihni sakinleştirir, dikkati bu ana toplar. Başlangıç için 3–5 dakika yeterlidir.</p>
+        <button class="b p" id="tbtn">Üçgen nefesi başlat<span class="ar"><svg><use href="#arr"/></svg></span></button>
+      </article>
+      <article class="pc fire" data-r>
+        <div class="vz"><div class="fo" id="fo"></div><span class="cue" id="fcue" aria-live="polite">Hazır olduğunda başla</span></div>
+        <h4>Ateş nefesi</h4>
+        <p>Dik otur; burundan kısa ve güçlü nefes verirken karnını içe çek, alış kendiliğinden gelsin. Saniyede yaklaşık bir nefesle 30 saniyelik turlar yap, aralarda normal nefese dön.</p>
+        <p class="warn">Hamileysen, yüksek tansiyon, kalp rahatsızlığı, epilepsi ya da panik atak öykün varsa uygulama. Baş dönmesi hissedersen hemen dur ve normal nefese dön.</p>
+        <button class="b p" id="fbtn">30 saniyelik tur başlat<span class="ar"><svg><use href="#arr"/></svg></span></button>
+      </article>
+    </div>
+  </div>
+
+  <div class="rz" data-r>
+    <div><p class="eye">Seans rezervasyonu</p><h3 class="nh">Sana uygun zamanı <i>birlikte belirleyelim</i></h3><p>Seansını ve tercih ettiğin tarihi seç, doğum bilgilerini yaz; ekibimiz uygunluğu teyit ederek seninle iletişime geçsin.</p></div>
+    <a class="b p" href="rezervasyon.html">Rezervasyon yap<span class="ar"><svg><use href="#arr"/></svg></span></a>
+  </div>
 </div></section>
 
 <style>
@@ -537,7 +602,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const AR='<span class="ar"><svg><use href="#arr"/></svg></span>';
 
 /* menu */
-const MN=[["kurucu","Kurucu"],["yolculuk","Zihni Nasıl Tasarlıyoruz"],["metod","SİMYA Metodu"],["nefes","Nefes ve Meditasyon"],["dans","Somatik Boşaltım Dansı"],["egitimler","Eğitimler"],["seanslar","Seanslar"],["harita","Bilinç Haritalarınız"],["mantra","Meditasyon ve Mantralar"],["vip","VIP Dönüşüm Paketleri"],["numeroloji","Numerolojik Analizler"],["astroloji","Astrolojik Analizler"],["iletisim","İletişim"],["zihin-kodlama.html","Zihin Kodlama formu"]];
+const MN=[["kurucu","Kurucu"],["fark","En Büyük Farkım"],["yolculuk","Zihni Nasıl Tasarlıyoruz"],["metod","SİMYA Metodu"],["nefes","Nefes ve Meditasyon"],["dans","Somatik Boşaltım Dansı"],["egitimler","Eğitimler"],["seanslar","Seanslar"],["rezervasyon.html","Seans Rezervasyonu"],["harita","Bilinç Haritalarınız"],["mantra","Meditasyon ve Mantralar"],["vip","VIP Dönüşüm Paketleri"],["numeroloji","Numerolojik Analizler"],["astroloji","Astrolojik Analizler"],["iletisim","İletişim"],["zihin-kodlama.html","Zihin Kodlama formu"]];
 $('#mnl').innerHTML=MN.map((m,i)=>`<li><a href="${m[0].endsWith('.html')?m[0]:'#'+m[0]}" style="transition-delay:${.15+i*.04}s"><small>${String(i+1).padStart(2,'0')}</small>${m[1]}</a></li>`).join('');
 const mb=$('#mb');
 const setM=o=>{document.body.classList.toggle('mo',o);mb.setAttribute('aria-expanded',o);if(window.__l)o?__l.stop():__l.start()};
@@ -563,10 +628,9 @@ $('#prog').innerHTML=S.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
 const trk=$('#trk');trk.addEventListener('scroll',()=>{const c=trk.querySelectorAll('.st:not(.cap)'),x=trk.scrollLeft+trk.clientWidth/2;let b=0;c.forEach((e,i)=>{if(e.offsetLeft<x)b=i});$$('#prog i').forEach((d,i)=>d.classList.toggle('on',i===b))},{passive:true});
 
 /* education */
-const E=[["I","Bilinç haritası",2,"Düşünce, duygu, inanç ve davranış arasındaki bağı keşfetmek. Kişi kendine şu soruları sorar: Kendim hakkında neye inanıyorum? Hangi olaylarda aynı tepkiyi veriyorum?"],["II","Aile ve kök örüntüler",2,"Öğrenilmiş roller, bağlanma biçimleri ve sınırlar. Aile hikâyesinde tekrar eden temaları genogram çalışmasıyla görünür kılmak."],["III","Beden ve sinir sistemi",3,"Nefes, ses, handpan ve somatik farkındalıkla bedenin verdiği sinyalleri tanımak ve düzenlemeyi öğrenmek."],["IV","Semboller ve iç dünya",2,"Rüyalar, metaforlar ve kişisel anlam dünyası. İç imgelerin kişinin kendi hikâyesini nasıl anlattığını keşfetmek."],["V","Yeni kimlik ve yaşam",3,"Yeni yaşam davranışlarını oluşturmak. Örnek: “Hayır diyemiyorum” örüntüsünün yerine küçük bir durumda hayır demeyi prova etmek."],["VI","Somatik boşaltım dansı",0,"Bir rutine tutunmadan dans ederek ilk bırakışlarınızı somatik dansla tamamlıyoruz. Ritim, frekans ve serbest hareketle bedende biriken yükü boşaltmak."]];
-$('#tl').innerHTML=E.filter(e=>e[2]).map((e,i)=>`<div style="flex:${e[2]}" data-i="${i}">${e[1]} · ${e[2]} hf</div>`).join('');
-$('#ac').innerHTML=E.map((e,i)=>`<div class="ai" data-r><button aria-expanded="false" data-i="${i}"><span class="n">${e[0]}</span><h3>${e[1]}</h3><span class="wk">${e[2]?e[2]+' hafta':'Bütünleyici modül'}</span><span class="pm" aria-hidden="true"></span></button><div class="bd"><div><p>${e[3]}</p></div></div></div>`).join('');
-const openE=i=>{$$('.ai').forEach((a,j)=>{const o=j===i&&!a.classList.contains('o');a.classList.toggle('o',o);a.querySelector('button').setAttribute('aria-expanded',o)});$$('#tl div').forEach((d,j)=>d.classList.toggle('on',$$('.ai')[j].classList.contains('o')))};
+const E=[["I","Zihin ve Nefes Koçluğu Eğitimi","Nefesin zihin üzerindeki etkisini temel alan; bilinçli nefes teknikleri, zihin yönetimi ve koçluk becerilerini bir araya getiren eğitim."],["II","Bilinç Haritası / Human Design Eğitimi","Düşünce, duygu, inanç ve davranış örüntülerini haritalamayı; Human Design ile kişinin enerji tipini ve karar verme biçimini okumayı öğreten eğitim."],["III","Numeroloji ve Karmik Astroloji Eğitimi","Sayıların sembolik dili ve doğum haritasındaki karmik temalar üzerinden yaşam döngülerini yorumlamayı öğreten eğitim."],["IV","Regresyon Eğitimi / Aile ve Köklere İniş Eğitimi","Geçmiş deneyimlere ve aile köklerine inerek tekrar eden örüntülerin kaynağını keşfetmeyi ve hatıraları yeniden anlamlandırmayı öğreten eğitim."],["V","Psiko-Drama ve Semboller ile İç Dünyaya İniş Eğitimi","Canlandırma, rol çalışması, rüya, metafor ve sembollerle iç dünyayı görünür kılmayı öğreten eğitim."]];
+$('#ac').innerHTML=E.map((e,i)=>`<div class="ai" data-r><button aria-expanded="false" data-i="${i}"><span class="n">${e[0]}</span><h3>${e[1]}</h3><span class="wk">Sertifikalı</span><span class="pm" aria-hidden="true"></span></button><div class="bd"><div><p>${e[2]}</p></div></div></div>`).join('');
+const openE=i=>{$$('.ai').forEach((a,j)=>{const o=j===i&&!a.classList.contains('o');a.classList.toggle('o',o);a.querySelector('button').setAttribute('aria-expanded',o)})};
 const J=["Bilinci susturup bilinçaltı ile diyalog kuracağız.","Bilinen zaman ve mekânın dışına çıkacağız.","Bilincin (zihnin) ötesine geçerek algıda (bilinçdışında) değişimler sağlayan ve dönüşmemize yardım eden dört yoldan yürüyeceğiz.","Acıyla baş etmeyi öğrenecek, korkulardan özgürleşecek, hatıraları yeniden anlamlandıracağız.","Kara Kutu’muzdaki kayıtları temizleyip, sıfır noktasına gelip, geçmişi onarıp geleceği yapılandıracağız."];
 $('#jr').innerHTML=J.map(j=>`<li data-r><span class="gl">✦</span><p>${j}</p></li>`).join('');
 const RI={a:'<circle cx="30" cy="30" r="26" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M8 30q22-22 44 0q-22 22-44 0Z" fill="none" stroke="currentColor" stroke-width=".8"/><circle cx="30" cy="30" r="6" fill="currentColor"/>',b:'<circle cx="30" cy="30" r="26" fill="none" stroke="currentColor" stroke-width=".8"/><circle cx="30" cy="30" r="15" fill="none" stroke="currentColor" stroke-width=".6"/><circle cx="45" cy="30" r="3" fill="currentColor"/><path d="M30 4v8M30 48v8M4 30h8M48 30h8" stroke="currentColor" stroke-width=".8"/>',c:'<path d="M30 4 54 46H6Z" fill="none" stroke="currentColor" stroke-width=".8"/><text x="30" y="40" text-anchor="middle" font-family="Cormorant Garamond" font-size="20" fill="currentColor">9</text>',d:'<path d="M22 6h16M26 6v16L12 50a4 4 0 0 0 4 6h28a4 4 0 0 0 4-6L34 22V6" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M17 42h26" stroke="currentColor" stroke-width=".6"/><circle cx="27" cy="48" r="2" fill="currentColor"/><circle cx="34" cy="46" r="1.4" fill="currentColor"/>',e:'<path d="M4 24c8-8 14-8 22 0s14 8 22 0M4 36c8-8 14-8 22 0s14 8 22 0" fill="none" stroke="currentColor" stroke-width=".8"/><circle cx="30" cy="30" r="26" fill="none" stroke="currentColor" stroke-width=".5" opacity=".5"/>'};
@@ -576,8 +640,9 @@ $$('.ai button').forEach(b=>b.addEventListener('click',()=>openE(+b.dataset.i)))
 
 /* sessions */
 const IC={a:'<circle cx="27" cy="27" r="25" fill="none" stroke="currentColor" stroke-width=".8"/><circle cx="27" cy="27" r="14" fill="none" stroke="currentColor" stroke-width=".8"/><circle cx="27" cy="27" r="3" fill="currentColor"/>',b:'<path d="M2 27c6-13 10-13 16 0s10 13 16 0 10-13 18 0" fill="none" stroke="currentColor" stroke-width=".9"/><circle cx="27" cy="27" r="25" fill="none" stroke="currentColor" stroke-width=".5" opacity=".5"/>',c:'<circle cx="27" cy="12" r="6" fill="none" stroke="currentColor" stroke-width=".8"/><circle cx="11" cy="38" r="6" fill="none" stroke="currentColor" stroke-width=".8"/><circle cx="43" cy="38" r="6" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M24 17 14 33M30 17l10 16M17 38h20" stroke="currentColor" stroke-width=".6"/>',d:'<rect x="4" y="9" width="46" height="30" rx="2" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M19 46h16M27 39v7" stroke="currentColor" stroke-width=".8"/><circle cx="27" cy="24" r="6" fill="none" stroke="currentColor" stroke-width=".8"/>'};
+const SL=["bireysel","nefes","meditasyon","bireysel"];
 const SE=[["a","Bireysel dönüşüm","SİMYA metodu ile birebir; örüntülerinizi saptama ve yeniden yapılanma çalışması.","Yüz yüze","Birebir"],["b","Nefes ve ses","Bilinçli nefes, handpan ve ses titreşimleriyle derin gevşeme ve merkezlenme.","Yüz yüze","Birebir"],["c","Meditasyon çemberi","Küçük gruplarla nefes, sessizlik ve paylaşım üzerine rehberli buluşmalar.","Yüz yüze","Grup"],["d","Online seans","Dünyanın her yerinden katılabileceğiniz birebir çevrim içi çalışma.","Online","Birebir"]];
-$('#cs').innerHTML=SE.map(s=>`<article class="cd" data-r><svg viewBox="0 0 54 54" aria-hidden="true">${IC[s[0]]}</svg><h3>${s[1]}</h3><p>${s[2]}</p><div class="m"><span>${s[3]}</span><span>${s[4]}</span></div></article>`).join('');
+$('#cs').innerHTML=SE.map((s,i)=>`<article class="cd" data-r><svg viewBox="0 0 54 54" aria-hidden="true">${IC[s[0]]}</svg><h3>${s[1]}</h3><p>${s[2]}</p><div class="m"><span>${s[3]}</span><span>${s[4]}</span></div><a class="lk" href="rezervasyon.html#${SL[i]}">Rezervasyon yap →</a></article>`).join('');
 $$('.cd').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
 
 /* map */
@@ -617,6 +682,16 @@ const pop=el=>{if(!RM&&window.gsap)gsap.fromTo(el,{opacity:0,y:20,scale:.9},{opa
 $('#nf').addEventListener('submit',e=>{e.preventDefault();const v=$('#nd').value;if(!v)return;let s=v.replace(/\D/g,'').split('').reduce((x,y)=>x+ +y,0);while(s>9&&![11,22,33].includes(s))s=String(s).split('').reduce((x,y)=>x+ +y,0);$('#nres').textContent=s;pop($('#nres'));$('#nout').innerHTML=`<b>Yaşam yolu sayınız: ${s}</b>${LP[s]} Bu sembolik bir başlangıçtır; isim ve döngü analizini birebir görüşmede birlikte yapıyoruz.`});
 const sign=(m,d)=>{const c=[[3,21],[4,20],[5,21],[6,21],[7,23],[8,23],[9,23],[10,23],[11,22],[12,22],[1,20],[2,19]];let r=11;for(let i=0;i<12;i++){const[mm,dd]=c[i],[nm,nd2]=c[(i+1)%12];if((m===mm&&d>=dd)||(m===nm&&d<nd2)){r=i;break}}return r};
 $('#af').addEventListener('submit',e=>{e.preventDefault();const v=$('#ad').value;if(!v)return;const[,m,d]=v.split('-').map(Number),i=sign(m,d),z=Z[i];$('#ares').textContent=z[1]+'︎';$('#alab').textContent=z[0]+' · '+z[2];pop($('#ares'));$$('#asv text').forEach((t,j)=>t.setAttribute('fill',j===i?'#f3dfae':'#d2b06a'));$('#aout').innerHTML=`<b>Güneş burcunuz: ${z[0]}</b>Elementiniz ${z[2].toLowerCase()}. Yükselen burç ve ev yerleşimleri için doğum saatiniz ve yeriniz ile tam harita okuması yapıyoruz.`});
+
+/* breath practices */
+{const path=$('#tri'),dot=$('#tdot'),cue=$('#tcue'),btn=$('#tbtn'),L=path.getTotalLength();let raf=null,t0=0;
+ const ph=['Nefes al','Tut','Ver'];
+ const loop=t=>{if(!t0)t0=t;const e=((t-t0)/1000)%12,seg=Math.floor(e/4),pt=path.getPointAtLength((e/12)*L);dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);cue.textContent=ph[seg]+' · '+(4-Math.floor(e%4));raf=requestAnimationFrame(loop)};
+ btn.addEventListener('click',()=>{if(raf){cancelAnimationFrame(raf);raf=null;t0=0;dot.setAttribute('cx',100);dot.setAttribute('cy',14);cue.textContent='Hazır olduğunda başla';btn.firstChild.textContent='Üçgen nefesi başlat'}else{btn.firstChild.textContent='Durdur';raf=requestAnimationFrame(loop)}})}
+{const fo=$('#fo'),cue=$('#fcue'),btn=$('#fbtn');let iv=null;
+ const stop=m=>{clearInterval(iv);iv=null;fo.classList.remove('on');cue.textContent=m;btn.firstChild.textContent='30 saniyelik tur başlat'};
+ btn.addEventListener('click',()=>{if(iv)return stop('Hazır olduğunda başla');let n=30;fo.classList.add('on');cue.textContent='Ver · ver · ver… 30';btn.firstChild.textContent='Durdur';
+  iv=setInterval(()=>{n--;if(n<=0)return stop('Tur bitti. Normal nefese dön ve dinlen.');cue.textContent='Ver · ver · ver… '+n},1000)})}
 
 /* nav + mobile cta */
 const nav=$('#nav'),mc=$('#mcta');let ly=0;

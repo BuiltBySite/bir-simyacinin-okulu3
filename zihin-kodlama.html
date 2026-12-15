@@ -20,7 +20,7 @@
    LAYOUT: masaüstünde portre + form iki sütun; telefonda tek sütun, büyük dokunma alanları. */
 :root{color-scheme:dark;--bg:#0a0706;--bg2:#130c0b;--gold:#d2b06a;--gold2:#f3dfae;--ink:#f1e9dc;--mute:#a99a86;--line:rgba(210,176,106,.24);--err:#f0907a;--ease:cubic-bezier(.65,0,.15,1)}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 16.5px/1.65 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2{font-family:"Cormorant Garamond",serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
@@ -145,11 +145,10 @@ legend,.lb{display:block;padding:0;font:400 clamp(25px,2.4vw,32px)/1.2 "Cormoran
 </div>
 </div>
 
+<script src="form-config.js"></script>
 <script>
 {
-/* Form gönderimi: web3forms.com adresinden ücretsiz alınan erişim anahtarını KEY alanına yazın.
-   Yanıtlar o anahtarı alırken kullanılan e-posta adresine gelir. */
-const CFG={endpoint:'https://api.web3forms.com/submit',key:''};
+const CFG=window.BSO_FORM||{endpoint:'https://api.web3forms.com/submit',key:''};
 
 const A=[["Kaygı ve korkular","Gelecek kaygısı, ölüm, hastalık, sevdiklerini veya para kaybetme korkusu vb."],["İlişkiler","Aile, eş, partner, sosyal ilişkiler ve iletişim problemleri"],["Mutsuzluk","Hayattan keyif alamamak, tatminsizlik, sürekli bir eksiklik hissetmek"],["Bağımlılıklar","Sigara, alkol, sosyal medya, oyun, yeme vb."],["Özgüven ve kendime verdiğim değer","Yetersizlik, değersizlik, kendine güvenememe"],["Kendimi tanımak ve keşfetmek","Kendini tanıyamamak, ne istediğini bilememek, hayatını anlamlandıramamak"],["Para ve gelir","Gelir seviyesini artıramamak, parayı yönetememek, finansal özgürlüğü sağlayamamak"],["Erteleme, odaklanma ve motivasyon","Başlayamamak, devam ettirememek, istikrarsızlık"],["Hedeflerime ulaşamamak","İstediği sonuçları alamamak, başarısızlık"],["Sürekli aynı problemleri yaşamak","Aynı kısır döngülerde kalmak, ne yaparsa yapsın aynı sonuçlarla karşılaşmak"]];
 const B=["1 yıldan daha az","1–3 yıldır","3–5 yıldır","5 yıldan uzun süredir","Kendimi bildim bileli"];
