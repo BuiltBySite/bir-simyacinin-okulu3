@@ -11,6 +11,7 @@ Tek sayfalık, statik tanıtım web sitesi. Derleme gerektirmez: `index.html` do
 - `portre.jpg` — kurucu bölümü portresi
 - `nefes.jpg` — nefes ve meditasyon bölümü görseli
 - `logo.webp` — okul mührü
+- `zihin-kodlama.html` — Zihin Kodlama başvuru formu (gönderim için dosyadaki `CFG.key` alanına web3forms.com erişim anahtarı yazılmalı)
 
 ## Bölümler
 Kurucu · SİMYA Metodu · Nefes ve Meditasyon · Eğitimler · Seanslar · Bilinç Haritalarınız · Meditasyon ve Mantralar · VIP Dönüşüm Paketleri · Numerolojik Analizler · Astrolojik Analizler · İletişim

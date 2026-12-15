@@ -103,7 +103,7 @@ body.mo{overflow:hidden}
 </style>
 <nav id="nav"><div class="in">
   <a class="brand" href="#top" aria-label="Bir Simyacının Okulu — ana sayfa"><img src="logo.webp" alt=""><span><b>BİR SİMYACININ OKULU</b><small>Saniye Talaslı</small></span></a>
-  <div class="nl"><a href="#kurucu">Kurucu</a><a href="#metod">Metod</a><a href="#egitimler">Eğitimler</a><a href="#seanslar">Seanslar</a><a href="#vip">VIP Paketler</a><a href="#analiz">Analizler</a></div>
+  <div class="nl"><a href="#kurucu">Kurucu</a><a href="#metod">Metod</a><a href="#egitimler">Eğitimler</a><a href="#seanslar">Seanslar</a><a href="#vip">VIP Paketler</a><a href="#analiz">Analizler</a><a href="zihin-kodlama.html">Zihin Kodlama</a></div>
   <div class="nr"><a class="b p" href="#iletisim">Ön görüşme<span class="ar"><svg><use href="#arr"/></svg></span></a><button id="mb" aria-label="Menü" aria-expanded="false"><i></i><i></i></button></div>
 </div></nav>
 <div id="mn" role="dialog" aria-label="Site menüsü"><ol id="mnl"></ol><div class="ph"><img src="portre.jpg" alt=""><p>“Nefesin sana seni anlatıyor.”</p></div></div>
@@ -426,6 +426,18 @@ footer .brand img{width:38px;height:38px}
 .mcta .b{width:100%;justify-content:space-between}.mcta.on{transform:none}
 @media(max-width:820px){.mcta{display:block}.cg{grid-template-columns:1fr}.cg div+div{border-left:0;border-top:1px solid var(--line)}footer .wrap{padding-bottom:100px}}
 </style>
+<style>
+#zk{position:relative;overflow:hidden;background:linear-gradient(120deg,#2a0d10,#120908 60%);border-block:1px solid var(--line)}
+#zk .in{display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:40px;align-items:center;padding-block:clamp(70px,9vw,120px)}
+#zk h2 i{color:var(--gold2)}#zk p.lead{margin-top:18px}
+#zk::before{content:"";position:absolute;right:-120px;top:50%;width:520px;height:520px;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,rgba(210,176,106,.18),transparent 65%)}
+@media(max-width:820px){#zk .in{grid-template-columns:1fr}#zk .b{width:100%;justify-content:space-between}}
+</style>
+<section id="zk"><div class="wrap in">
+  <div><p class="eye" data-r>3 kısa soru</p><h2 data-r>Zihin <i>Kodlama</i></h2><p class="lead" data-r>Değişim, neyi değiştirmek istediğini fark etmekle başlar. Formu doldur; ekibimiz seninle iletişime geçerek süreci ve nasıl ilerleyebileceğini anlatsın.</p></div>
+  <div data-r><a class="b p" href="zihin-kodlama.html">Formu doldur<span class="ar"><svg><use href="#arr"/></svg></span></a></div>
+</div></section>
+
 <section id="iletisim"><div class="bgp"></div><div class="wrap">
   <p class="eye" data-r>Burada kurşun altına dönüşür</p>
   <h2 data-r>Dönüşümünüz<br><i>bir nefesle başlar</i></h2>
@@ -445,8 +457,8 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const AR='<span class="ar"><svg><use href="#arr"/></svg></span>';
 
 /* menu */
-const MN=[["kurucu","Kurucu"],["metod","SİMYA Metodu"],["nefes","Nefes ve Meditasyon"],["egitimler","Eğitimler"],["seanslar","Seanslar"],["harita","Bilinç Haritalarınız"],["mantra","Meditasyon ve Mantralar"],["vip","VIP Dönüşüm Paketleri"],["numeroloji","Numerolojik Analizler"],["astroloji","Astrolojik Analizler"],["iletisim","İletişim"]];
-$('#mnl').innerHTML=MN.map((m,i)=>`<li><a href="#${m[0]}" style="transition-delay:${.15+i*.04}s"><small>${String(i+1).padStart(2,'0')}</small>${m[1]}</a></li>`).join('');
+const MN=[["kurucu","Kurucu"],["metod","SİMYA Metodu"],["nefes","Nefes ve Meditasyon"],["egitimler","Eğitimler"],["seanslar","Seanslar"],["harita","Bilinç Haritalarınız"],["mantra","Meditasyon ve Mantralar"],["vip","VIP Dönüşüm Paketleri"],["numeroloji","Numerolojik Analizler"],["astroloji","Astrolojik Analizler"],["iletisim","İletişim"],["zihin-kodlama.html","Zihin Kodlama formu"]];
+$('#mnl').innerHTML=MN.map((m,i)=>`<li><a href="${m[0].endsWith('.html')?m[0]:'#'+m[0]}" style="transition-delay:${.15+i*.04}s"><small>${String(i+1).padStart(2,'0')}</small>${m[1]}</a></li>`).join('');
 const mb=$('#mb');
 const setM=o=>{document.body.classList.toggle('mo',o);mb.setAttribute('aria-expanded',o);if(window.__l)o?__l.stop():__l.start()};
 mb.addEventListener('click',()=>setM(!document.body.classList.contains('mo')));
