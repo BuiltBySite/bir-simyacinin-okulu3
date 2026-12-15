@@ -18,6 +18,7 @@ Tek sayfalık, statik tanıtım web sitesi. Derleme gerektirmez: `index.html` do
 - `imza/` — yazar imza günleri fotoğrafları
 - `media/` — nefes egzersizi videosu, Mantralarım ses kayıtları ve fon müziği (`arka-plan-muzigi.mp3`)
 - `zihin-kodlama.html` — Zihin Kodlama başvuru formu
+- `hakkimda.html` — Hakkımda: “Yıldızların altında büyüyen kız” hikâyesi (`taht.jpg` kapanış görseli)
 - `kitaplarim.html` — Kitaplarım ve yazar imza günleri sayfası
 - `enstrumanlar.html` — enstrüman eğitimleri sayfası (handpan atölyeleri, şaman davulu, ritim sanatları; sanal handpan ve davul)
 - `enstruman/` — enstrüman eğitimleri fotoğrafları

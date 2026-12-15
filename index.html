@@ -103,7 +103,7 @@ body.mo{overflow:hidden}
 </style>
 <nav id="nav"><div class="in">
   <a class="brand" href="#top" aria-label="Bir Simyacının Okulu — ana sayfa"><img src="logo.webp" alt=""><span><b>BİR SİMYACININ OKULU</b><small>Saniye Talaslı</small></span></a>
-  <div class="nl"><a href="#kurucu">Kurucu</a><a href="#metod">Metod</a><a href="#egitimler">Eğitimler</a><a href="#seanslar">Seanslar</a><a href="#vip">VIP Paketler</a><a href="#analiz">Analizler</a><a href="kitaplarim.html">Kitaplarım</a><a href="enstrumanlar.html">Enstrümanlar</a><a href="yorumlar.html">Yorumlar</a><a href="zihin-kodlama.html">Zihin Kodlama</a></div>
+  <div class="nl"><a href="hakkimda.html">Hakkımda</a><a href="#metod">Metod</a><a href="#egitimler">Eğitimler</a><a href="#seanslar">Seanslar</a><a href="#vip">VIP Paketler</a><a href="#analiz">Analizler</a><a href="kitaplarim.html">Kitaplarım</a><a href="enstrumanlar.html">Enstrümanlar</a><a href="yorumlar.html">Yorumlar</a><a href="zihin-kodlama.html">Zihin Kodlama</a></div>
   <div class="nr"><a class="b p" href="#iletisim">Ön görüşme<span class="ar"><svg><use href="#arr"/></svg></span></a><button id="mb" aria-label="Menü" aria-expanded="false"><i></i><i></i></button></div>
 </div></nav>
 <div id="mn" role="dialog" aria-label="Site menüsü"><ol id="mnl"></ol><div class="ph"><img src="portre.jpg" alt=""><p>“Nefesin sana seni anlatıyor.”</p></div></div>
@@ -196,6 +196,7 @@ body.go .hc h1 .ch{transform:none;opacity:1}
     <p class="eye" data-r>Kurucu</p>
     <h2 data-r>Saniye Talaslı<br><i>zihnin mimarı</i></h2>
     <p class="lead" data-r>Bir Simyacının Okulu, insanın kendini yeniden keşfetme bilimi ve sanatı üzerine kuruldu. Saniye Talaslı; nefes, ses, handpan, meditasyon ve somatik farkındalığı tek bir yöntemde buluşturarak kişinin eski örüntülerini fark etmesine ve kendi yaşamını yeniden tasarlamasına eşlik eder.</p>
+    <div data-r style="margin-top:30px"><a class="b g" href="hakkimda.html">Hikâyemi oku<span class="ar"><svg><use href="#arr"/></svg></span></a></div>
     <div class="facts" data-r>
       <div><b>Zihin Mimarı</b><span>Düşünce ve inanç yapılarını görünür kılar</span></div>
       <div><b>Dönüşüm Tasarımcısı</b><span>Kişiye özel dönüşüm yolları kurgular</span></div>
@@ -722,7 +723,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const AR='<span class="ar"><svg><use href="#arr"/></svg></span>';
 
 /* menu */
-const MN=[["kurucu","Kurucu"],["barok","Geçmişin Sarayı"],["fark","En Büyük Farkım"],["yolculuk","Zihni Nasıl Tasarlıyoruz"],["kitaplarim.html","Kitaplarım ve İmza Günleri"],["enstrumanlar.html","Enstrüman Eğitimleri"],["yorumlar.html","Müşteri Yorumları"],["metod","SİMYA Metodu"],["nefes","Nefes ve Meditasyon"],["dans","Somatik Boşaltım Dansı"],["psiko","Psiko Dans ve Flow Dans"],["egitimler","Eğitimler"],["seanslar","Seanslar"],["rezervasyon.html","Seans Rezervasyonu"],["hayat","Hayat Yolu Haritalarınız"],["harita","Bilinç Haritalarınız"],["mantra","Meditasyon ve Mantralar"],["mantralarim","Mantralarım"],["vip","VIP Dönüşüm Paketleri"],["numeroloji","Numerolojik Analizler"],["astroloji","Astrolojik Analizler"],["iletisim","İletişim"],["zihin-kodlama.html","Zihin Kodlama formu"]];
+const MN=[["kurucu","Kurucu"],["hakkimda.html","Hakkımda: Hikâyem"],["barok","Geçmişin Sarayı"],["fark","En Büyük Farkım"],["yolculuk","Zihni Nasıl Tasarlıyoruz"],["kitaplarim.html","Kitaplarım ve İmza Günleri"],["enstrumanlar.html","Enstrüman Eğitimleri"],["yorumlar.html","Müşteri Yorumları"],["metod","SİMYA Metodu"],["nefes","Nefes ve Meditasyon"],["dans","Somatik Boşaltım Dansı"],["psiko","Psiko Dans ve Flow Dans"],["egitimler","Eğitimler"],["seanslar","Seanslar"],["rezervasyon.html","Seans Rezervasyonu"],["hayat","Hayat Yolu Haritalarınız"],["harita","Bilinç Haritalarınız"],["mantra","Meditasyon ve Mantralar"],["mantralarim","Mantralarım"],["vip","VIP Dönüşüm Paketleri"],["numeroloji","Numerolojik Analizler"],["astroloji","Astrolojik Analizler"],["iletisim","İletişim"],["zihin-kodlama.html","Zihin Kodlama formu"]];
 $('#mnl').innerHTML=MN.map((m,i)=>`<li><a href="${m[0].endsWith('.html')?m[0]:'#'+m[0]}" style="transition-delay:${.15+i*.04}s"><small>${String(i+1).padStart(2,'0')}</small>${m[1]}</a></li>`).join('');
 const mb=$('#mb');
 const setM=o=>{document.body.classList.toggle('mo',o);mb.setAttribute('aria-expanded',o);if(window.__l)o?__l.stop():__l.start()};
