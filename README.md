@@ -19,14 +19,16 @@ Tek sayfalık, statik tanıtım web sitesi. Derleme gerektirmez: `index.html` do
 - `media/` — nefes egzersizi videosu, Mantralarım ses kayıtları ve fon müziği (`arka-plan-muzigi.mp3`)
 - `zihin-kodlama.html` — Zihin Kodlama başvuru formu
 - `kitaplarim.html` — Kitaplarım ve yazar imza günleri sayfası
+- `enstrumanlar.html` — enstrüman eğitimleri sayfası (handpan atölyeleri, şaman davulu, ritim sanatları; sanal handpan ve davul)
+- `enstruman/` — enstrüman eğitimleri fotoğrafları
 - `yorumlar.html` — müşteri yorumları sayfası. Yeni yorum eklemek için görseli `yorumlar/` klasörüne koyup sayfadaki `const Y=[...]` listesine bir satır ekleyin: `["dosya.jpg","Konu","kısa alıntı"]`
 - `rezervasyon.html` — seans rezervasyon talebi formu (doğum tarihi/saati/yeri alanlarıyla)
-- `form-config.js` — iki formun ortak gönderim ayarı: `key` alanına web3forms.com erişim anahtarı yazılınca başvurular e-postaya gelir
+- `form-config.js` — ortak ayarlar: `key` alanına web3forms.com erişim anahtarı (formlar e-postaya gelir), `BSO_WA` alanına WhatsApp numarası (dans ve enstrüman kayıt butonları)
 
 ## Bölümler
 Kurucu · Geçmişin Sarayı · En Büyük Farkım · Zihni Nasıl Tasarlıyoruz · SİMYA Metodu · Nefes ve Meditasyon · Somatik Boşaltım Dansı · Psiko Dans ve Flow Dans · Eğitimler · Seanslar (nefes pratikleri, rezervasyon) · Hayat Yolu Haritalarınız · Bilinç Haritalarınız · Meditasyon ve Mantralar · Mantralarım · VIP Dönüşüm Paketleri · Numerolojik Analizler · Astrolojik Analizler · İletişim
 
 ## Yapılacaklar
 - `form-config.js` içine web3forms erişim anahtarını yaz.
-- `index.html` içindeki `const WA=''` satırına WhatsApp numarasını yaz (ör. 905321234567); dans sınıfı kayıt butonları o numaraya yönlenir.
+- `form-config.js` içindeki `BSO_WA` alanına WhatsApp numarasını yaz (ör. 905321234567).
 - İletişim bölümüne telefon, e-posta ve Instagram bilgilerini ekle.
