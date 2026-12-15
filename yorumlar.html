@@ -175,23 +175,38 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* yorumlar — yeni yorum eklemek için bu listeye bir satır ekleyin: [dosya adı, konu, kısa alıntı (isteğe bağlı)] */
 const Y=[
  ["yorum-06.jpg","Farkındalık","Öyle bir kadın var ki insanın sadece aklına değil, kalbine, ruhuna ve en derin yaralarına bile dokunabiliyor."],
+ ["yorum-25.jpg","Farkındalık","Cevaplar dışarıda değil, içimdeymiş. Her nefesle biraz daha çözüldüm, biraz daha kendime döndüm."],
  ["yorum-15.jpg","Hayat ve bolluk","Kendimi hiç bu kadar huzurlu hissetmemiştim."],
+ ["yorum-30.jpg","Aile ve atalar","Yaşayamadığım gençliğime “Hoş geldin” diyorum."],
  ["yorum-14.jpg","Farkındalık","Her nefeste biraz daha kendime yaklaştım."],
+ ["yorum-20.jpg","Aile ve atalar","Karanlıkta ışığımı bulup onu doğru yere tutmam konusundaki öğreticiliğin, önderliğin ve yol arkadaşlığın için çok teşekkür ederim."],
  ["yorum-10.jpg","Özgüven","Kendimin, potansiyelimin, kadınlığımın farkındayım. Bu duyguyla yaşamak gerçekten muazzam."],
+ ["yorum-18.jpg","Farkındalık","Bu döngünün bana ait olmadığını bilmek beni çok rahatlattı."],
+ ["yorum-24.jpg","Hayat ve bolluk","Şimdi evrenle barış içinde ilerliyoruz. Ben istiyorum, o sunuyor."],
  ["yorum-13.jpg","Kaygı ve duygular","Mucize gibiydi. Kendime geldim. Çok mutluyum."],
+ ["yorum-22.jpg","Özgüven","Meğer ne kadar değerliymişim, onu anladım."],
+ ["yorum-29.jpg","Farkındalık","Kendimi tanıdığımı zannediyordum, başka bir Zerrin olduğunu fark ettim."],
  ["yorum-01.jpg","Beden","Beklediğimin çok ötesindesiniz, teşekkürler."],
+ ["yorum-31.jpg","Kaygı ve duygular","Gelmeden önce ölüydüm, şu an canlıyım. Sen beni uyandırdın."],
  ["yorum-02.jpg","Farkındalık","Belleğimde olumsuz ve hâlâ süregelen sorunları defederek çıkmanın mutluluğunu yaşıyorum."],
+ ["yorum-19.jpg","Aile ve atalar","Artık aklım ve kalbim şu noktada birleşti: Olması gereken olur, olanda hayır vardır."],
  ["yorum-11.jpg","Beden","İyi ki yollarımız kesişmiş demekten kendimi alamıyorum."],
+ ["yorum-26.jpg","İlişkiler","Benimle olan duvarlarını kaldırıyor. Benim iyi olmamla birlikte o da iyileşiyor."],
  ["yorum-03.jpg","Kaygı ve duygular","Kendimi daha iyi hissediyorum. Dün yaşadıklarım çok inanılmazdı."],
+ ["yorum-21.jpg","Kaygı ve duygular","Sizinle mucizeler oldu, bunca çıldırmış olaylar sakinledi."],
  ["yorum-16.jpg","İlişkiler","Daha neler mümkün diye sormaktan kendimi alamıyorum."],
+ ["yorum-28.jpg","Aile ve atalar","Seanslarımın arasında en muhteşemi bugünküydü."],
  ["yorum-17.jpg","Farkındalık","Hep aradığım o beni bulmaya çok yakın hissediyorum artık."],
+ ["yorum-32.jpg","Kaygı ve duygular","Rahatladım, sakinleştim; en önemlisi korkumun üstüne gidiyorum."],
  ["yorum-12.jpg","Beden","Kazandırdığınız farkındalıklar benim için çok kıymetli."],
+ ["yorum-27.jpg","İlişkiler","Benim ve ailem için verdiğin tüm emeklere minnettarım."],
  ["yorum-08.jpg","Kaygı ve duygular","Pozitifim, heyecanlıyım… Sanki içimde kelebekler uçuşuyor."],
+ ["yorum-23.jpg","Beden","Babam son bir senenin en güzel günlerini yaşıyor."],
  ["yorum-07.jpg","Farkındalık",""],
  ["yorum-05.jpg","Beden",""],
  ["yorum-09.jpg","Kaygı ve duygular",""],
  ["yorum-04.jpg","Beden",""]];
-const FQ=[0,2,3,1,6,12,10].map(i=>Y[i][2]);
+const FQ=[0,1,7,2,3,10,13,4,6].map(i=>Y[i][2]);
 const fq=$('#fq'),fqd=$('#fqd');let fi=0,ft;
 fq.innerHTML=FQ.map(q=>`<blockquote>${q}</blockquote>`).join('');fqd.innerHTML=FQ.map((_,i)=>`<button aria-label="Alıntı ${i+1}"><i></i></button>`).join('');
 const bqs=[...fq.children],dts=[...fqd.children];
