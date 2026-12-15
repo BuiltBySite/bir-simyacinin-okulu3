@@ -3,12 +3,26 @@
    böylece sayfalar arasında geçerken müzik susmaz. Kabuk kurulamazsa sayfa kendi başına çalışır. */
 (function(){
   var FRAME='bso-frame';
+  var WAICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>';
+  /* sayfanın kendi WhatsApp butonu (kabuk kurulmadığında) */
+  function addWA(){
+    var put=function(){
+      if(document.getElementById('waf'))return;
+      var WA=(window.BSO_WA||'905303683949');
+      var st=document.createElement('style');
+      st.textContent='#waf{position:fixed;right:18px;bottom:18px;z-index:90;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;text-decoration:none;box-shadow:0 12px 30px -8px rgba(0,0,0,.6);animation:wafp 2.6s infinite;transition:transform .4s,bottom .7s cubic-bezier(.65,0,.15,1)}#waf:hover{transform:scale(1.08)}#waf svg{width:32px;height:32px}#waf .tip{position:absolute;right:72px;top:50%;transform:translateY(-50%);white-space:nowrap;padding:8px 14px;border-radius:99px;background:rgba(14,9,8,.85);color:#f1e9dc;font:500 13px Manrope,system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .3s}#waf:hover .tip{opacity:1}@keyframes wafp{0%{box-shadow:0 12px 30px -8px rgba(0,0,0,.6),0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 12px 30px -8px rgba(0,0,0,.6),0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 12px 30px -8px rgba(0,0,0,.6),0 0 0 0 rgba(37,211,102,0)}}@media(max-width:820px){#waf{right:12px;bottom:12px;width:56px;height:56px}body.cta #waf{bottom:84px}}@media (prefers-reduced-motion:reduce){#waf{animation:none}}';
+      document.head.appendChild(st);
+      var a=document.createElement('a');a.id='waf';a.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Merhaba, Bir Simyacının Okulu hakkında bilgi almak istiyorum.');a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','WhatsApp ile yazın');
+      a.innerHTML='<span class="tip">WhatsApp ile yazın</span>'+WAICON;document.body.appendChild(a);
+    };
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',put);else put();
+  }
   if(window.name===FRAME){window.__BSO_IN_SHELL=true;document.documentElement.classList.add('in-shell');try{document.write('<style>.bgm{display:none!important}</style>')}catch(e){}return}
   /* Kabuk yalnızca site doğrudan açıldığında kurulur; başka bir sayfanın içinde (ör. önizleme ekranı) gösterilirken
      ya da daha önce çerçeve açılamadıysa sayfa kendi başına çalışır. */
   var embedded=true;try{embedded=window.top!==window}catch(e){}
   var noShell=false;try{noShell=sessionStorage.getItem('bso-noshell')==='1'}catch(e){}
-  if(embedded||noShell)return;
+  if(embedded||noShell){addWA();return}
   var WA=(window.BSO_WA||'905303683949');
   try{window.stop()}catch(e){}
   var url=location.href;
